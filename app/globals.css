@@ -43,8 +43,8 @@
   }
 
   body {
-    @apply bg-white text-ink antialiased;
-    font-family: var(--font-montserrat), -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    @apply bg-white text-ink font-sans antialiased;
+    font-family: var(--font-montserrat), sans-serif;
     font-weight: 300;
     -webkit-font-smoothing: antialiased;
   }
