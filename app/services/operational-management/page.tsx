@@ -35,8 +35,8 @@ export default function OperationalManagementPage() {
             </h1>
           </div>
           <p className="mt-6 max-w-3xl text-lg text-neutral-200">
-            Comprehensive financial, legal, and administrative management. We
-            handle the complexity so you can enjoy your yacht.
+            Insurance, paperwork, budgets and suppliers, kept on top of so you
+            do not have to. Clear costs, no surprises.
           </p>
         </div>
       </section>

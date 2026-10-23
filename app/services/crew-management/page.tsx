@@ -23,8 +23,8 @@ export default function CrewManagementPage() {
             </h1>
           </div>
           <p className="mt-6 max-w-3xl text-lg text-neutral-200">
-            Professional recruitment, payroll, compliance, and HR support. Build
-            and retain exceptional crews.
+            Light-touch crew support for owner-run vessels: scheduling, relief
+            cover, and the paperwork kept in order.
           </p>
         </div>
       </section>
@@ -32,11 +32,11 @@ export default function CrewManagementPage() {
       <section className="section-padding bg-white">
         <div className="container-custom max-w-4xl">
           <h2 className="font-sans text-3xl font-bold text-ink">
-            Complete Crew Solutions
+            Crew, kept simple
           </h2>
           <p className="mt-4 text-slate">
-            Your crew is the heart of your yacht. We handle recruitment, compliance,
-            payroll, and ongoing HR so you can focus on exceptional service.
+            Most of our vessels are owner-run. Where crew is involved, we keep
+            scheduling, relief cover and paperwork in order so you do not have to.
           </p>
 
           <ul className="mt-8 space-y-4">

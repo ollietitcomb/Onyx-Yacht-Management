@@ -96,9 +96,9 @@ export default function HomePage() {
   return (
     <>
       <Hero
-        headline="Professional management for UK coastal vessels"
-        subcopy="From day boats to yachts - rigorous maintenance, transparent costs, and expert support across the Solent, South Coast, and beyond."
-        primaryCta={{ text: 'Request a consultation', href: '/contact' }}
+        headline="Yacht management, made personal."
+        subcopy="From day boats to yachts. Clear costs, one contact, and the vessel kept ready to use across the Solent, South Coast, and beyond."
+        primaryCta={{ text: 'Enquire', href: '/contact' }}
         secondaryCta={{ text: 'Explore services', href: '/services' }}
       />
 
@@ -114,7 +114,7 @@ export default function HomePage() {
               Full-scope yacht management
             </h2>
             <p className="mt-4 text-lg font-light text-slate">
-              Practical, proactive yacht management focused on keeping your vessel safe, maintained, and ready to use - without unnecessary complexity or admin overhead.
+              Practical care that keeps your vessel safe, maintained, and ready to use. One contact, no unnecessary admin.
             </p>
           </div>
 
@@ -146,10 +146,10 @@ export default function HomePage() {
       <section className="section-padding bg-onyx grain-overlay">
         <div className="container-custom relative z-10 text-center">
           <h2 className="font-sans text-[38px] font-light tracking-[-0.02em] text-white sm:text-5xl">
-            Ready to elevate your yacht management?
+            Tell us about your vessel.
           </h2>
           <p className="mt-4 text-lg font-light text-white/70">
-            Schedule a consultation and discover the Onyx difference.
+            Every enquiry answered personally.
           </p>
           <div className="mt-8">
             <Button

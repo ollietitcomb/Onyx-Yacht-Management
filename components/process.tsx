@@ -5,27 +5,27 @@ import { motion } from 'framer-motion';
 const steps = [
   {
     number: '01',
-    title: 'Understand',
+    title: 'Look',
     description:
-      'We take the time to understand your yacht, how you use it, and what matters most to you. This includes a practical review of the vessel, its systems, documentation, and any immediate issues.',
+      'We go over the vessel, how you use it, the paperwork, and anything that needs attention now.',
   },
   {
     number: '02',
-    title: 'Secure',
+    title: 'Sort',
     description:
-      'We bring the yacht up to standard by addressing compliance, safety, maintenance, and operational gaps. Required repairs, servicing, and system improvements are identified and managed to ensure the yacht is sound and properly set up.',
+      'Safety, compliance and maintenance gaps first. Scope and cost agreed before work starts.',
   },
   {
     number: '03',
-    title: 'Improve',
+    title: 'Plan',
     description:
-      'With the basics covered, we look at ways to make ownership simpler and more efficient. This may include improving maintenance planning, reducing avoidable costs, and refining how the yacht is operated day to day.',
+      'A maintenance plan that avoids wasted spend, timed around how you actually use the boat.',
   },
   {
     number: '04',
-    title: 'Manage',
+    title: 'Look after',
     description:
-      'Ongoing support with clear communication, regular check-ins, and proactive maintenance oversight. Your yacht stays compliant, well maintained, and ready to enjoy, without unnecessary complexity or owner stress.',
+      'Ongoing care, regular updates, and one contact to call. The vessel stays ready to use.',
   },
 ];
 
@@ -38,10 +38,10 @@ export function Process() {
             Our approach
           </p>
           <h2 className="mt-3 font-sans text-[38px] font-light tracking-[-0.02em] text-ink sm:text-5xl">
-            A proven process
+            Simple to start, easy to live with
           </h2>
           <p className="mt-4 text-lg font-light text-slate">
-            A proven process for comprehensive yacht management.
+            Clear from the first conversation.
           </p>
         </div>
 

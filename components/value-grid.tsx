@@ -13,24 +13,24 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 const values = [
   {
-    icon: Shield,
-    title: 'UK expertise',
-    description: 'Solent-based with deep local knowledge. South Coast specialists.',
+    icon: Clock,
+    title: 'One contact',
+    description: 'One person throughout, who knows you, the vessel, and the plan.',
   },
   {
     icon: TrendingUp,
     title: 'No surprises',
-    description: 'Fixed monthly retainers. Transparent costs. No hidden fees.',
+    description: 'Clear scope and cost before work starts. Fixed retainers, no hidden fees.',
   },
   {
-    icon: Clock,
-    title: 'Owner-first service',
-    description: 'Most vessels are owner-operated. We understand your priorities.',
+    icon: Shield,
+    title: 'Honest advice',
+    description: 'We tell you what we genuinely think, even when that means doing less.',
   },
   {
     icon: Network,
-    title: 'Trusted yards & suppliers',
-    description: 'Established relationships across the Solent, Hamble, and South Coast.',
+    title: 'People we trust',
+    description: 'Yards and specialists we know first-hand, across the Solent and South Coast.',
   },
   {
     icon: Leaf,
@@ -40,7 +40,7 @@ const values = [
   {
     icon: CheckCircle2,
     title: 'Right-sized service',
-    description: 'No superyacht overheads. Efficient management for coastal vessels.',
+    description: 'No superyacht overheads. Management that fits how you actually use the boat.',
   },
 ];
 
@@ -68,10 +68,10 @@ export function ValueGrid() {
             Why Onyx
           </p>
           <h2 className="mt-3 font-sans text-[38px] font-light tracking-[-0.02em] text-ink sm:text-5xl">
-            Built on rigorous standards
+            Why owners use us
           </h2>
           <p className="mt-4 text-lg font-light text-slate">
-            Decades of expertise, applied to the vessels you actually use.
+            One contact, honest advice, and specialists we trust.
           </p>
         </div>
 

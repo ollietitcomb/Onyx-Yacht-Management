@@ -6,7 +6,7 @@ import { Check, Sparkles } from 'lucide-react';
 export const metadata: Metadata = {
   title: 'Concierge Services',
   description:
-    'White-glove concierge: marina bookings, provisioning, guest itineraries, and local expertise.',
+    'Marina bookings, provisioning, guest itineraries, and local expertise. The details, taken care of.',
 };
 
 export default function ConciergePage() {
@@ -23,8 +23,8 @@ export default function ConciergePage() {
             </h1>
           </div>
           <p className="mt-6 max-w-3xl text-lg text-neutral-200">
-            White-glove support for berthing, provisioning, and unforgettable
-            guest experiences.
+            Berthing, provisioning, and the details around a trip, handled so
+            time aboard feels effortless.
           </p>
         </div>
       </section>

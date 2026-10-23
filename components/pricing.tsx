@@ -67,7 +67,7 @@ export function Pricing() {
             Transparent retainers
           </h2>
           <p className="mt-4 text-lg font-light text-slate">
-            Clear pricing. No surprises. Bespoke packages available.
+            Clear pricing. No surprises. Packages built around how you use the boat.
           </p>
         </div>
 

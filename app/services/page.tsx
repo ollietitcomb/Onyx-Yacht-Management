@@ -13,7 +13,7 @@ import {
 export const metadata: Metadata = {
   title: 'Services',
   description:
-    'Comprehensive yacht management services: technical, operational, crew, concierge, and charter management.',
+    'Technical, operational, crew and logistics support for UK coastal vessels. One contact. No surprises.',
 };
 
 const services = [
@@ -21,7 +21,7 @@ const services = [
     icon: Wrench,
     title: 'Technical Management',
     description:
-      'Comprehensive technical oversight ensuring your vessel remains in peak condition.',
+      'Planned maintenance, yard periods, and the work checked through to sign-off.',
     bullets: [
       'Planned maintenance scheduling & execution',
       'Refit & yard period management',
@@ -34,7 +34,7 @@ const services = [
     icon: FileText,
     title: 'Operational Management',
     description:
-      'Financial, legal, and administrative management for seamless operations.',
+      'Insurance, paperwork, budgets and suppliers, kept on top of so you do not have to.',
     bullets: [
       'Insurance procurement & claims',
       'VAT & flag state compliance',
@@ -47,7 +47,7 @@ const services = [
     icon: Users,
     title: 'Crew Management',
     description:
-      'Professional crew recruitment, training, and HR compliance.',
+      'Light-touch crew support for owner-run vessels: scheduling, relief cover, and paperwork.',
     bullets: [
       'Crew recruitment & vetting',
       'Payroll & contract administration',
@@ -60,7 +60,7 @@ const services = [
     icon: Sparkles,
     title: 'Concierge',
     description:
-      'White-glove support for berthing, provisioning, and guest experiences.',
+      'Berthing, provisioning, and the details that make time aboard feel effortless.',
     bullets: [
       'Marina & berth bookings',
       'Provisioning & logistics',
@@ -73,7 +73,7 @@ const services = [
     icon: Ship,
     title: 'Charter Management',
     description:
-      'Full charter marketing, booking, and guest logistics (optional service).',
+      'Optional charter support when you want the vessel to earn. Honest advice first.',
     bullets: [
       'Charter marketing & listings',
       'Guest booking coordination',
@@ -95,9 +95,8 @@ export default function ServicesPage() {
               Full-Scope Yacht Management
             </h1>
             <p className="mt-6 text-lg text-neutral-200">
-              From technical oversight to crew management, Onyx delivers
-              comprehensive, transparent, and proactive care for every aspect of
-              your vessel.
+              We look after the vessel day to day, and find the right people for
+              anything it needs. You deal with one contact: us.
             </p>
           </div>
         </div>
@@ -118,14 +117,14 @@ export default function ServicesPage() {
       <section className="section-padding bg-white">
         <div className="container-custom text-center">
           <h2 className="font-sans text-4xl font-bold text-ink">
-            Not sure which services you need?
+            Not sure what you need?
           </h2>
           <p className="mt-4 text-lg text-slate">
-            Let's discuss your vessel and build a bespoke package.
+            Tell us about the vessel. We will recommend what actually helps.
           </p>
           <div className="mt-8">
             <Button asChild size="lg" variant="gold">
-              <Link href="/contact">Schedule a Consultation</Link>
+              <Link href="/contact">Tell us about your vessel</Link>
             </Button>
           </div>
         </div>

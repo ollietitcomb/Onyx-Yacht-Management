@@ -54,8 +54,8 @@ export default function TechnicalManagementPage() {
             </h1>
           </div>
           <p className="mt-6 max-w-3xl text-lg text-neutral-200">
-            Proactive, comprehensive technical oversight to keep your vessel in
-            peak condition, maintain value, and ensure safety.
+            We plan the servicing, book the people we trust, and check the work
+            is done properly. The vessel stays safe, reliable, and ready to use.
           </p>
         </div>
       </section>

@@ -23,8 +23,8 @@ export default function CharterManagementPage() {
             </h1>
           </div>
           <p className="mt-6 max-w-3xl text-lg text-neutral-200">
-            Maximize charter revenue with professional marketing, booking
-            coordination, and compliance management.
+            Optional charter support when you want the vessel to earn.
+            Honest advice on whether it is worth it, before you commit.
           </p>
         </div>
       </section>

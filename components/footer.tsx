@@ -29,8 +29,7 @@ export function Footer() {
           <div className="col-span-2 md:col-span-1">
             <Logo />
             <p className="mt-4 max-w-xs text-[14px] font-light leading-relaxed text-slate">
-              Discreet, full-scope yacht management across the UK and the
-              Mediterranean.
+              Yacht management for UK coastal owners. One contact. No surprises.
             </p>
             <div className="mt-6 space-y-2 text-[14px] font-light text-slate">
               <a

@@ -45,10 +45,10 @@ export function TestimonialSection() {
             Trusted aboard
           </p>
           <h2 className="mt-3 font-sans text-[38px] font-light tracking-[-0.02em] text-ink sm:text-5xl">
-            Discretion and excellence, every time
+            The vessel looked after
           </h2>
           <p className="mt-4 text-lg font-light text-slate">
-            Trusted by owners who want the vessel looked after, not the paperwork.
+            Trusted by owners who want to use the boat, not manage it.
           </p>
         </div>
 

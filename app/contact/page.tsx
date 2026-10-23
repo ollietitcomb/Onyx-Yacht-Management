@@ -19,9 +19,8 @@ export default function ContactPage() {
               Tell us about your vessel.
             </h1>
             <p className="mt-6 text-lg text-neutral-200">
-              Whether you're looking for comprehensive management or specific
-              services, we're here to help. Reach out and we'll respond within
-              one business day.
+              Every enquiry answered personally. No accounts, no call centres.
+              One conversation with people who know these waters.
             </p>
           </div>
         </div>
@@ -37,8 +36,8 @@ export default function ContactPage() {
                 Get in Touch
               </h2>
               <p className="mt-4 text-slate">
-                Our team is ready to discuss your requirements and provide a
-                tailored solution.
+                Tell us how you use the boat. We will come back with honest
+                advice, not a sales script.
               </p>
 
               <div className="mt-8 space-y-6">
@@ -108,7 +107,7 @@ export default function ContactPage() {
                 Send us a message
               </h2>
               <p className="mt-2 text-sm text-slate">
-                Fill out the form below and we'll get back to you shortly.
+                There is no obligation. If it is easier to talk, call or email.
               </p>
               <div className="mt-6">
                 <ContactForm />

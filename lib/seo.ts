@@ -5,11 +5,11 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://onyxyachtmanagement
 export const defaultMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Onyx Yacht Management | UK Coastal Vessel Management (37-90ft)',
+    default: 'Onyx Yacht Management | Yacht management, made personal',
     template: '%s | Onyx Yacht Management',
   },
   description:
-    'Professional yacht management for UK coastal vessels 37-90ft. From Axopar day boats to Sunseeker motor yachts. Solent & South Coast specialists.',
+    'Yacht management for UK coastal vessels. Clear costs, one contact, and the boat kept ready to use. Solent and South Coast specialists.',
   keywords: [
     'yacht management UK',
     'Solent yacht management',
@@ -35,9 +35,9 @@ export const defaultMetadata: Metadata = {
     locale: 'en_GB',
     url: siteUrl,
     siteName: 'Onyx Yacht Management',
-    title: 'Onyx Yacht Management | Discreet, Full-Scope Yacht Management',
+    title: 'Onyx Yacht Management | Yacht management, made personal',
     description:
-      'Onyx protects your time and your vessel with rigorous standards, transparent reporting, and white-glove support across the UK and the Med.',
+      'Onyx looks after your vessel with clear costs, honest advice, and one contact across the UK and the Med.',
     images: [
       {
         url: '/og-image.png',
@@ -51,7 +51,7 @@ export const defaultMetadata: Metadata = {
     card: 'summary_large_image',
     title: 'Onyx Yacht Management | UK Coastal Vessel Management (37-90ft)',
     description:
-      'Professional yacht management for UK coastal vessels. Axopar to Sunseeker. Solent & South Coast specialists.',
+      'Yacht management for UK coastal vessels. Clear costs, one contact. Solent and South Coast specialists.',
     images: ['/og-image.png'],
   },
   robots: {
@@ -80,7 +80,7 @@ export function generateJsonLd() {
     url: siteUrl,
     logo: `${siteUrl}/logo.svg`,
     description:
-      'Professional yacht management for UK coastal vessels 37-90ft. Based in the Solent with coverage across the South Coast.',
+      'Yacht management for UK coastal vessels. Based in the Solent with coverage across the South Coast. One contact. No surprises.',
     areaServed: ['Solent', 'Hampshire', 'South Coast', 'United Kingdom'],
     telephone: '+44-7950-228858',
     sameAs: [

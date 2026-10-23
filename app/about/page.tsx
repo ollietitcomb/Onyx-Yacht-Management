@@ -1,55 +1,33 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
-import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
-import { MapPin, Award, Users2, TrendingUp } from 'lucide-react';
+import { MapPin, Users2, MessageSquare, Shield } from 'lucide-react';
 
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Decades of combined technical and operational experience. A single point of accountability for yacht management.',
+    'Onyx Yacht Management is the owner-facing arm of the Onyx family. One contact, honest advice, no surprises.',
 };
 
-const team = [
-  {
-    name: 'James Henderson',
-    role: 'Managing Director',
-    description:
-      '15+ years managing Solent-based motor yachts. Former skipper, qualified engineer.',
-  },
-  {
-    name: 'Sarah Mitchell',
-    role: 'Technical Coordinator',
-    description:
-      'Certified marine surveyor. Specialist in Sunseeker, Princess, and Fairline systems.',
-  },
-  {
-    name: 'David Knowles',
-    role: 'Client Services',
-    description:
-      'Ex-marina manager with deep South Coast supplier network. Your first point of contact.',
-  },
-];
-
-const values = [
-  {
-    icon: Award,
-    title: 'Rigorous Standards',
-    description:
-      'We hold ourselves to the highest technical and operational benchmarks.',
-  },
-  {
-    icon: TrendingUp,
-    title: 'Transparency',
-    description:
-      'Live budgets, open communication, and honest advice. Always.',
-  },
+const pillars = [
   {
     icon: Users2,
-    title: 'Partnership',
+    title: 'One person, throughout',
     description:
-      'We work for you, not for suppliers. Your interests come first.',
+      'From the first conversation onwards, you deal with one person who knows you, the vessel and the plan. We stay involved and take responsibility for the details.',
+  },
+  {
+    icon: MessageSquare,
+    title: 'Advice before the work',
+    description:
+      "Our job is not to sell you a package. It is to understand how you use the boat and recommend what actually helps. We'll always tell you what we genuinely think.",
+  },
+  {
+    icon: Shield,
+    title: 'No surprises',
+    description:
+      'Clear scope and cost before anything starts. Fixed retainers, open communication, and honest reporting. Always.',
   },
 ];
 
@@ -63,9 +41,8 @@ export default function AboutPage() {
           <br />No superyacht overheads.
         </h1>
         <p className="mt-6 max-w-3xl text-lg text-neutral-200">
-          Onyx was founded by Solent-based professionals who saw a gap: quality yacht management for
-          vessels under 90ft. Most owners don't need a full-time captain. They need expert oversight
-          that fits their usage and budget. That's what we deliver.
+          Onyx Yacht Management looks after the vessels owners actually use.
+          One contact, considered care, and the boat kept ready when you want it.
         </p>
         </div>
       </section>
@@ -75,41 +52,44 @@ export default function AboutPage() {
           <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
             <div>
               <h2 className="font-sans text-4xl font-bold text-ink">
-                Our Story
+                Sister brand. Distinct purpose.
               </h2>
               <div className="mt-6 space-y-4 text-slate">
                 <p>
-                  We started Onyx because the UK market was underserved. Big management firms
-                  wanted 70ft+ vessels. Smaller owners were left dealing with fragmented
-                  yard work, forgotten maintenance, and eye-watering surprise bills.
+                  We share Collection&apos;s restraint and Yacht Solutions&apos; standards:
+                  short statements, a clear process, and a personal response. Management
+                  is for owners. Collection curates charter. Solutions sources and
+                  coordinates for the people who run vessels day to day.
                 </p>
                 <p>
-                  Our clients are weekend cruisers, family boaters, and occasional charterers.
-                  Axopars, Sunseekers, Princess yachts, Fairlines: vessels that spend most of
-                  the year on a mooring or in a marina, not at sea with permanent crew.
+                  The UK market was underserved. Larger firms wanted bigger yachts.
+                  Smaller owners were left with fragmented yard work, forgotten
+                  maintenance, and surprise bills. Most do not need a full-time captain.
+                  They need considered oversight that fits how they use the boat.
                 </p>
                 <p>
-                  We built a management service designed for this reality: seasonal planning,
-                  fixed-price retainers, and no fluff. Just professional oversight that keeps
-                  your vessel ready when you want to use it.
+                  Our clients are weekend cruisers, family boaters, and occasional
+                  charterers. Axopars, Sunseekers, Princess yachts, Fairlines: vessels
+                  that spend most of the year on a mooring or in a marina, not at sea
+                  with permanent crew. We stay small on purpose.
                 </p>
               </div>
             </div>
 
             <div>
               <h2 className="font-sans text-4xl font-bold text-ink">
-                Our Approach
+                How we work
               </h2>
               <div className="mt-6 space-y-6">
-                {values.map((value) => (
-                  <div key={value.title} className="flex gap-4">
+                {pillars.map((pillar) => (
+                  <div key={pillar.title} className="flex gap-4">
                     <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-lg bg-gold/10">
-                      <value.icon className="h-6 w-6 text-gold" />
+                      <pillar.icon className="h-6 w-6 text-gold" />
                     </div>
                     <div>
-                      <h3 className="font-semibold text-ink">{value.title}</h3>
+                      <h3 className="font-semibold text-ink">{pillar.title}</h3>
                       <p className="mt-1 text-sm text-slate">
-                        {value.description}
+                        {pillar.description}
                       </p>
                     </div>
                   </div>
@@ -121,40 +101,6 @@ export default function AboutPage() {
       </section>
 
       <section className="section-padding bg-fog">
-        <div className="container-custom">
-          <div className="text-center">
-            <h2 className="font-sans text-4xl font-bold text-ink">
-              Leadership Team
-            </h2>
-            <p className="mt-4 text-slate">
-              Decades of combined technical and operational expertise.
-            </p>
-          </div>
-
-          <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-            {team.map((member) => (
-              <Card key={member.name}>
-                <CardContent className="p-6">
-                  <div className="mb-4 flex h-24 w-24 items-center justify-center rounded-full bg-gold/10">
-                    <Users2 className="h-12 w-12 text-gold" />
-                  </div>
-                  <h3 className="font-sans text-xl font-semibold text-ink">
-                    {member.name}
-                  </h3>
-                  <p className="mt-1 text-sm font-medium text-gold">
-                    {member.role}
-                  </p>
-                  <p className="mt-3 text-sm text-slate">
-                    {member.description}
-                  </p>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section-padding bg-white">
         <div className="container-custom">
           <Card className="border-gold/20">
             <CardContent className="p-8 text-center lg:p-12">
@@ -174,7 +120,7 @@ export default function AboutPage() {
 
           <div className="mt-12 text-center">
             <Button asChild size="lg" variant="gold">
-              <Link href="/contact">Work With Us</Link>
+              <Link href="/contact">Tell us about your vessel</Link>
             </Button>
           </div>
         </div>
