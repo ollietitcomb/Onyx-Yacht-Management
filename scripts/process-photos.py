@@ -28,7 +28,6 @@ JOBS: list[Job] = [
         "source": "E0AA5455-DD40-4EEE-B802-979B621DD786_1_105_c.jpeg",
         "output": "hero-yacht.webp",
         "max_width": 2400,
-        "flip_x": True,
         "alt": "Dark-hulled motor yacht alongside in a marina",
     },
     {

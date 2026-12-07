@@ -120,9 +120,10 @@ export const siteConfig = {
     ],
   },
   hero: {
-    headline: 'Yacht management, made personal.',
+    eyebrow: 'Solent & Sussex',
+    headline: "We look after your boat, so it's ready when you are.",
     subcopy:
-      'Day boats to 90ft across the Solent and Sussex. One contact, clear costs, and your boat ready when you are.',
+      "Checks, servicing, yard work and paperwork for day boats to 90ft. We visit, send you photos the same day, and deal with the yards.",
     primaryCta: { text: 'Book a £95 check', href: '#quick-book' },
     secondaryCta: { text: 'See management plans', href: '#pricing' },
   },

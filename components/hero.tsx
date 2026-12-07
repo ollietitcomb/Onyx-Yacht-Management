@@ -53,7 +53,7 @@ export function Hero({
           className="max-w-xl"
         >
           <p className="mb-5 text-[11px] font-medium uppercase tracking-[0.28em] text-white/70">
-            Yacht management
+            {siteConfig.hero.eyebrow}
           </p>
           <h1 className="text-[38px] font-light leading-[1.12] tracking-[-0.02em] text-white md:text-[52px] lg:text-[58px]">
             {headline}
