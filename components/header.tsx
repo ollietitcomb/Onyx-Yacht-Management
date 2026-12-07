@@ -7,14 +7,11 @@ import { Logo } from '@/components/logo';
 import { siteConfig } from '@/content/site-config';
 
 const navigation = [
-  { name: 'Services', href: '/services' },
-  { name: 'About', href: '/about' },
-  { name: 'Pricing', href: '/#pricing' },
+  ...siteConfig.nav.items,
   ...(siteConfig.nav.showCaseStudies
     ? [{ name: 'Case Studies', href: '/case-studies' }]
     : []),
   ...(siteConfig.nav.showBlog ? [{ name: 'Blog', href: '/blog' }] : []),
-  { name: 'Contact', href: '/contact' },
 ];
 
 export function Header() {
@@ -80,10 +77,10 @@ export function Header() {
             </span>
           ) : null}
           <Link
-            href="/contact"
-            className="rounded-sm border-[0.5px] border-ink px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.1em] text-ink transition-colors duration-150 hover:bg-ink hover:text-white lg:px-5"
+            href={siteConfig.nav.headerCta.href}
+            className="rounded-none border border-ink px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.1em] text-ink transition-colors duration-150 hover:bg-ink hover:text-white lg:px-5"
           >
-            Enquire
+            {siteConfig.nav.headerCta.text}
           </Link>
         </div>
 
@@ -122,11 +119,11 @@ export function Header() {
               </Link>
             ))}
             <Link
-              href="/contact"
+              href={siteConfig.nav.headerCta.href}
               onClick={() => setOpen(false)}
-              className="mt-4 inline-flex w-fit items-center justify-center rounded-sm border-[0.5px] border-ink px-5 py-2.5 text-[10px] font-medium uppercase tracking-[0.1em] text-ink"
+              className="mt-4 inline-flex min-h-[44px] w-fit items-center justify-center rounded-none border border-ink px-5 py-2.5 text-[10px] font-medium uppercase tracking-[0.1em] text-ink"
             >
-              Enquire
+              {siteConfig.nav.headerCta.text}
             </Link>
           </nav>
         </div>

@@ -33,6 +33,13 @@ export const siteConfig = {
     showOwnerLogin: false,
     showCaseStudies: false,
     showBlog: false,
+    items: [
+      { name: 'Services', href: '/services' },
+      { name: 'Pricing', href: '/#pricing' },
+      { name: 'About', href: '/about' },
+      { name: 'Contact', href: '/contact' },
+    ],
+    headerCta: { text: 'Book a £95 check', href: '/#quick-book' },
   },
   vesselRange: 'day boats to 90ft',
   coverage: {
