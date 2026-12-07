@@ -6,6 +6,7 @@ import { Stats } from '@/components/stats';
 import { TestimonialSection } from '@/components/testimonial';
 import { LogosMarquee } from '@/components/logos-marquee';
 import { Pricing } from '@/components/pricing';
+import { QuickBook } from '@/components/quick-book';
 import { ImageBand } from '@/components/image-band';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -193,27 +194,7 @@ export default function HomePage() {
 
       <Pricing />
 
-      {/* Final CTA — id used by the hero until Quick Book lands in Phase C */}
-      <section id="quick-book" className="section-padding bg-onyx grain-overlay">
-        <div className="container-custom relative z-10 text-center">
-          <h2 className="font-sans text-[38px] font-light tracking-[-0.02em] text-white sm:text-5xl">
-            Tell us about your vessel.
-          </h2>
-          <p className="mt-4 text-lg font-light text-white/70">
-            Every enquiry answered personally.
-          </p>
-          <div className="mt-8">
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="border-white text-white hover:bg-white hover:text-ink"
-            >
-              <Link href="/contact">Get in touch</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
+      <QuickBook />
     </>
   );
 }

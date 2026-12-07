@@ -31,7 +31,7 @@
     --border: 0 0% 90%;
     --input: 0 0% 90%;
     --ring: 0 0% 7%;
-    --radius: 2px;
+    --radius: 0px;
   }
 
   * {

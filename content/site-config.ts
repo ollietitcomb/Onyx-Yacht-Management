@@ -58,6 +58,24 @@ export const siteConfig = {
   },
   travelLine:
     "Further afield? We'll travel. Deliveries, inspections and support anywhere in the UK, Europe or the Med, quoted per job.",
+  contact: {
+    email: 'info@onyxyachtmanagement.com',
+    phoneDisplay: '07950 228858',
+    phoneTel: '+447950228858',
+    whatsapp: '447950228858',
+  },
+  quickBook: {
+    heading: 'Book a £95 check',
+    subcopy:
+      'Vessel, post-storm or winter. We visit, send you photos the same day, and tell you what needs doing.',
+    submitLabel: 'Book this check',
+    whatsappLabel: 'WhatsApp us',
+    checks: [
+      { id: 'vessel', label: 'Vessel check' },
+      { id: 'post-storm', label: 'Post-storm check' },
+      { id: 'winter', label: 'Winter check' },
+    ],
+  },
   hero: {
     headline: 'Yacht management, made personal.',
     subcopy:
@@ -181,4 +199,21 @@ export function publishedTestimonials(
   items: TestimonialItem[] = siteConfig.testimonials
 ) {
   return items.filter((item) => item.quote !== 'TODO' && item.name !== 'TODO');
+}
+
+export function marinaList() {
+  return [
+    ...new Set([
+      ...siteConfig.coverage.solent,
+      ...siteConfig.coverage.sussex,
+    ]),
+  ];
+}
+
+export function whatsappHref(message?: string) {
+  const base = `https://wa.me/${siteConfig.contact.whatsapp}`;
+  if (!message) {
+    return base;
+  }
+  return `${base}?text=${encodeURIComponent(message)}`;
 }
