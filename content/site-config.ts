@@ -2,6 +2,7 @@ export type SiteImage = {
   src: string;
   alt: string;
   objectPosition?: string;
+  objectPositionMobile?: string;
 };
 
 export type StatItem = {
@@ -56,6 +57,7 @@ export const siteConfig = {
       'From day boats to 90ft. Clear costs, one contact, and the vessel kept ready to use across the Solent, South Coast, and beyond.',
   },
   founder: {
+    showFounder: false,
     name: 'Ollie Titcomb',
     credentials: 'RYA Yachtmaster Offshore and Powerboat Instructor',
     hasPhoto: false,
@@ -88,8 +90,9 @@ export const siteConfig = {
     showBands: false,
     hero: {
       src: '/images/hero-yacht.webp',
-      alt: 'Motor yacht on a marina berth in late sun',
-      objectPosition: 'center',
+      alt: 'Dark-hulled motor yacht alongside in a marina',
+      objectPosition: '58% 42%',
+      objectPositionMobile: '40% 46%',
     } satisfies SiteImage,
     founder: {
       src: '/images/founder.jpg',
@@ -118,8 +121,8 @@ export const siteConfig = {
       },
       charter: {
         src: '/images/service-charter.webp',
-        alt: 'Dark-hulled motor yacht alongside in a marina',
-        objectPosition: 'center 45%',
+        alt: 'Motor yacht on a marina berth, ready between trips',
+        objectPosition: 'center',
       },
       advisory: {
         src: '/images/service-advisory.webp',

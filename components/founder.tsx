@@ -4,6 +4,8 @@ import { siteConfig } from '@/content/site-config';
 export function Founder() {
   const { founder, images } = siteConfig;
 
+  if (!founder.showFounder) return null;
+
   return (
     <section className="section-padding bg-fog">
       <div className="container-custom">

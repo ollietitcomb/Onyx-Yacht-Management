@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import { Hero } from '@/components/hero';
 import { ValueGrid } from '@/components/value-grid';
-import { Founder } from '@/components/founder';
 import { Process } from '@/components/process';
 import { Stats } from '@/components/stats';
 import { TestimonialSection } from '@/components/testimonial';
@@ -121,8 +120,6 @@ export default function HomePage() {
       />
 
       <ValueGrid />
-
-      <Founder />
 
       <section className="section-padding bg-fog">
         <div className="container-custom">

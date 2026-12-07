@@ -27,12 +27,21 @@ export function Hero({
           src={backgroundImage}
           alt={siteConfig.images.hero.alt}
           fill
-          className="object-cover"
-          style={{ objectPosition: siteConfig.images.hero.objectPosition ?? 'center' }}
+          className="hero-bg-image object-cover"
           priority
           quality={90}
           sizes="100vw"
         />
+        <style>{`
+          .hero-bg-image {
+            object-position: ${siteConfig.images.hero.objectPositionMobile ?? siteConfig.images.hero.objectPosition ?? 'center'};
+          }
+          @media (min-width: 768px) {
+            .hero-bg-image {
+              object-position: ${siteConfig.images.hero.objectPosition ?? 'center'};
+            }
+          }
+        `}</style>
         <div className="absolute inset-0 hidden md:block bg-[linear-gradient(to_right,rgba(0,0,0,0.60)_0%,rgba(0,0,0,0.38)_38%,rgba(0,0,0,0.08)_52%,transparent_55%)]" />
         <div className="absolute inset-0 md:hidden bg-[linear-gradient(to_right,rgba(0,0,0,0.60)_0%,rgba(0,0,0,0.42)_48%,rgba(0,0,0,0.12)_72%,transparent_88%)]" />
       </div>

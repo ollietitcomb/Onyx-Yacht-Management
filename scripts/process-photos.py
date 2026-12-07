@@ -24,12 +24,11 @@ Job = dict
 # Crops are fractions of (width, height) after EXIF transpose: (l, t, r, b)
 JOBS: list[Job] = [
     {
-        "id": 57,
-        "source": "FC70D834-CDFE-487F-9400-FF78002D5131.jpeg",
+        "id": 51,
+        "source": "E0AA5455-DD40-4EEE-B802-979B621DD786_1_105_c.jpeg",
         "output": "hero-yacht.webp",
         "max_width": 2400,
-        "crop": (0.02, 0.34, 0.58, 0.70),
-        "alt": "Motor yacht on a marina berth in late sun",
+        "alt": "Dark-hulled motor yacht alongside in a marina",
     },
     {
         "id": 22,
@@ -63,11 +62,12 @@ JOBS: list[Job] = [
         "alt": "Motor yacht in a travel hoist above a South Coast marina",
     },
     {
-        "id": 51,
-        "source": "E0AA5455-DD40-4EEE-B802-979B621DD786_1_105_c.jpeg",
+        "id": 57,
+        "source": "FC70D834-CDFE-487F-9400-FF78002D5131.jpeg",
         "output": "service-charter.webp",
         "max_width": 1200,
-        "alt": "Dark-hulled motor yacht alongside in a marina",
+        "crop": (0.02, 0.34, 0.58, 0.70),
+        "alt": "Motor yacht on a marina berth, ready between trips",
     },
     {
         "id": 25,
