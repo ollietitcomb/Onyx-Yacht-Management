@@ -50,7 +50,7 @@ const tiers = [
       'Crew management & operational coordination',
       'Refit & yard period oversight',
       'Charter management (optional)',
-      'Budget tracking & Med season coordination',
+      'Budget tracking and seasonal planning',
     ],
   },
 ];

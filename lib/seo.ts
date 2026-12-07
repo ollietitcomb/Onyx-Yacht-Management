@@ -61,7 +61,7 @@ export function generateJsonLd() {
     url: siteUrl,
     logo: `${siteUrl}/logo.svg`,
     description: siteConfig.description,
-    areaServed: ['Solent', 'Hampshire', 'South Coast', 'United Kingdom'],
+    areaServed: ['Solent', 'Sussex', 'South Coast', 'United Kingdom'],
     telephone: '+44-7950-228858',
     sameAs: [
       // Add social media URLs when available

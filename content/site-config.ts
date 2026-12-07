@@ -4,15 +4,86 @@ export type SiteImage = {
   objectPosition?: string;
 };
 
+export type StatItem = {
+  value: number | null;
+  label: string;
+  suffix: string;
+};
+
+export type TestimonialItem = {
+  quote: string;
+  name: string;
+  vessel: string;
+  location: string;
+};
+
 export const siteConfig = {
   name: 'Onyx Yacht Management',
   title: 'Onyx Yacht Management | Yacht management, made personal',
   description:
-    'Yacht management for UK coastal vessels. Clear costs, one contact, and the boat kept ready to use. Solent and South Coast specialists.',
+    'Yacht management for day boats to 90ft. Clear costs, one contact, and the boat kept ready to use. Solent and Sussex.',
   ogDescription:
     'Day boats to 90ft, looked after from Solent and Sussex. One contact, clear costs, the vessel ready when you are.',
   themeColor: '#111111',
   backgroundColor: '#ffffff',
+  vesselRange: 'day boats to 90ft',
+  coverage: {
+    label: 'Solent & Sussex',
+    founderBase: 'Hove',
+    solent: [
+      'Swanwick',
+      'Hamble',
+      'Port Hamble',
+      'Mercury',
+      'Gosport',
+      'Lymington',
+      'Southampton',
+    ],
+    sussex: [
+      'Brighton Marina',
+      'Shoreham',
+      'Newhaven',
+      'Eastbourne (Sovereign Harbour)',
+      'Chichester',
+      'Littlehampton',
+    ],
+  },
+  travelLine:
+    "Further afield? We'll travel. Deliveries, inspections and support anywhere in the UK, Europe or the Med, quoted per job.",
+  hero: {
+    headline: 'Yacht management, made personal.',
+    subcopy:
+      'From day boats to 90ft. Clear costs, one contact, and the vessel kept ready to use across the Solent, South Coast, and beyond.',
+  },
+  founder: {
+    name: 'Ollie Titcomb',
+    credentials: 'RYA Yachtmaster Offshore and Powerboat Instructor',
+    hasPhoto: false,
+    paragraphs: [
+      "I'm Ollie Titcomb. RYA Yachtmaster Offshore and Powerboat Instructor. I live in Hove, with Brighton Marina on the doorstep, and I'm on the pontoon at Swanwick every week covering the Solent and Sussex.",
+      'You deal with me, not a rota. A larger firm will pass your vessel between desks. I know the boat, I know the yards, and I pick up the phone.',
+    ],
+  },
+  stats: [
+    { value: null, label: 'Vessels under management', suffix: '+' },
+    { value: null, label: 'Average vessel size', suffix: 'ft' },
+    { value: null, label: 'Average response time', suffix: 'h' },
+    { value: null, label: 'Client retention', suffix: '%' },
+  ] satisfies StatItem[],
+  testimonials: [
+    {
+      quote: 'TODO',
+      name: 'TODO',
+      vessel: 'TODO',
+      location: 'TODO',
+    },
+    {
+      quote: 'TODO',
+      name: 'TODO',
+      vessel: 'TODO',
+      location: 'TODO',
+    },
+  ] satisfies TestimonialItem[],
   images: {
     hero: {
       src: '/images/hero-yacht.webp',
@@ -85,3 +156,15 @@ export const siteConfig = {
     } satisfies Record<string, SiteImage>,
   },
 };
+
+export function statsAreReady(
+  stats: StatItem[] = siteConfig.stats
+): stats is Array<StatItem & { value: number }> {
+  return stats.length > 0 && stats.every((stat) => typeof stat.value === 'number');
+}
+
+export function publishedTestimonials(
+  items: TestimonialItem[] = siteConfig.testimonials
+) {
+  return items.filter((item) => item.quote !== 'TODO' && item.name !== 'TODO');
+}

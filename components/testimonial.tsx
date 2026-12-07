@@ -1,42 +1,32 @@
-'use client';
-
-import { motion } from 'framer-motion';
 import { Quote } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
+import {
+  publishedTestimonials,
+  type TestimonialItem,
+} from '@/content/site-config';
 
-interface TestimonialProps {
-  quote: string;
-  author: string;
-  vesselSize: string;
-}
-
-export function Testimonial({ quote, author, vesselSize }: TestimonialProps) {
+function Testimonial({ item }: { item: TestimonialItem }) {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.6 }}
-    >
-      <Card>
-        <CardContent className="p-8">
-          <Quote className="h-10 w-10 text-neutral-300" />
-          <blockquote className="mt-4 font-sans text-xl font-light leading-relaxed text-ink">
-            "{quote}"
-          </blockquote>
-          <div className="mt-6 flex items-center gap-4">
-            <div>
-              <div className="font-semibold text-ink">{author}</div>
-              <div className="text-sm text-slate">{vesselSize}</div>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
-    </motion.div>
+    <Card>
+      <CardContent className="p-8">
+        <Quote className="h-10 w-10 text-neutral-300" />
+        <blockquote className="mt-4 font-sans text-xl font-light leading-relaxed text-ink">
+          &ldquo;{item.quote}&rdquo;
+        </blockquote>
+        <p className="mt-6 text-sm text-slate">
+          {item.name} · {item.vessel} · {item.location}
+        </p>
+      </CardContent>
+    </Card>
   );
 }
 
 export function TestimonialSection() {
+  const items = publishedTestimonials();
+  if (items.length === 0) {
+    return null;
+  }
+
   return (
     <section className="section-padding bg-white">
       <div className="container-custom">
@@ -53,16 +43,9 @@ export function TestimonialSection() {
         </div>
 
         <div className="mt-16 grid gap-8 md:grid-cols-2">
-          <Testimonial
-            quote="I was spending every weekend dealing with maintenance issues. Onyx took it all off my plate - now I actually enjoy using the boat."
-            author="Private Owner"
-            vesselSize="Fairline Targa 39"
-          />
-          <Testimonial
-            quote="The monthly retainer is a fraction of what I was wasting on reactive maintenance and last-minute yard fees. Best decision I made."
-            author="Weekend Cruiser"
-            vesselSize="Princess V48"
-          />
+          {items.map((item) => (
+            <Testimonial key={`${item.name}-${item.vessel}`} item={item} />
+          ))}
         </div>
       </div>
     </section>

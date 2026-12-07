@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
 import { MapPin, Users2, MessageSquare, Shield } from 'lucide-react';
+import { siteConfig } from '@/content/site-config';
 
 export const metadata: Metadata = {
   title: 'About',
@@ -109,12 +110,11 @@ export default function AboutPage() {
                 Coverage
               </h2>
               <p className="mt-4 text-lg text-slate">
-                Based in the <span className="font-semibold text-gold">Solent</span> with
-                extensive South Coast coverage: Hamble, Ocean Village, Lymington, Poole, Brighton.
+                Two bases: {siteConfig.coverage.label}. Founder based in{' '}
+                {siteConfig.coverage.founderBase}, with Brighton Marina on the
+                doorstep and Swanwick every week.
               </p>
-              <p className="mt-2 text-sm text-slate">
-                We also support seasonal Med cruising for clients who take their vessels across the Channel.
-              </p>
+              <p className="mt-2 text-sm text-slate">{siteConfig.travelLine}</p>
             </CardContent>
           </Card>
 

@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { Hero } from '@/components/hero';
 import { ValueGrid } from '@/components/value-grid';
+import { Founder } from '@/components/founder';
 import { Process } from '@/components/process';
 import { Stats } from '@/components/stats';
 import { TestimonialSection } from '@/components/testimonial';
@@ -113,13 +114,15 @@ export default function HomePage() {
   return (
     <>
       <Hero
-        headline="Yacht management, made personal."
-        subcopy="From day boats to yachts. Clear costs, one contact, and the vessel kept ready to use across the Solent, South Coast, and beyond."
+        headline={siteConfig.hero.headline}
+        subcopy={siteConfig.hero.subcopy}
         primaryCta={{ text: 'Enquire', href: '/contact' }}
         secondaryCta={{ text: 'Explore services', href: '/services' }}
       />
 
       <ValueGrid />
+
+      <Founder />
 
       <section className="section-padding bg-fog">
         <div className="container-custom">
@@ -185,11 +188,11 @@ export default function HomePage() {
 
       <Stats />
 
-      <TestimonialSection />
+      <LogosMarquee />
 
       <ImageBand image={images.bands.pontoon} />
 
-      <LogosMarquee />
+      <TestimonialSection />
 
       <Pricing />
 

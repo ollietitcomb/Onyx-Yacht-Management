@@ -4,7 +4,7 @@
 
 Your Onyx Yacht Management website is complete with:
 - 21 pages
-- UK coastal positioning (37-90ft vessels)
+- UK coastal positioning (day boats to 90ft)
 - Blog & case studies
 - Your custom logo
 - All content
