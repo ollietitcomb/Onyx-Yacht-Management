@@ -29,6 +29,9 @@ yarn-error.log*
 # Vercel
 .vercel
 
+# Original camera photos (processed copies live in /public/images)
+/photos-raw
+
 # TypeScript
 *.tsbuildinfo
 next-env.d.ts

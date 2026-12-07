@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion';
 import Link from 'next/link';
 import Image from 'next/image';
+import { siteConfig } from '@/content/site-config';
 
 interface HeroProps {
   headline: string;
@@ -17,16 +18,16 @@ export function Hero({
   subcopy,
   primaryCta,
   secondaryCta,
-  backgroundImage = '/images/hero-yacht.jpg',
+  backgroundImage = siteConfig.images.hero.src,
 }: HeroProps) {
   return (
     <section className="relative overflow-hidden">
       <div className="absolute inset-0">
         <Image
           src={backgroundImage}
-          alt="Luxury yacht"
+          alt={siteConfig.images.hero.alt}
           fill
-          className="object-cover"
+          className="object-cover object-[center_58%]"
           priority
           quality={90}
           sizes="100vw"

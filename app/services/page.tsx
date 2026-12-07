@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import Link from 'next/link';
 import { ServiceCard } from '@/components/service-card';
 import { Button } from '@/components/ui/button';
+import { siteConfig } from '@/content/site-config';
 import {
   Wrench,
   FileText,
@@ -29,6 +30,7 @@ const services = [
       'Surveyor coordination',
     ],
     href: '/services/technical-management',
+    image: siteConfig.images.services.technical,
   },
   {
     icon: FileText,
@@ -42,6 +44,7 @@ const services = [
       'Supplier contract negotiations',
     ],
     href: '/services/operational-management',
+    image: siteConfig.images.services.operational,
   },
   {
     icon: Users,
@@ -55,6 +58,7 @@ const services = [
       'Training & certification tracking',
     ],
     href: '/services/crew-management',
+    image: siteConfig.images.services.crew,
   },
   {
     icon: Sparkles,
@@ -68,6 +72,7 @@ const services = [
       'Local expertise & recommendations',
     ],
     href: '/services/concierge',
+    image: siteConfig.images.services.logistics,
   },
   {
     icon: Ship,
@@ -81,6 +86,7 @@ const services = [
       'Revenue optimization',
     ],
     href: '/services/charter-management',
+    image: siteConfig.images.services.charter,
   },
 ];
 

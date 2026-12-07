@@ -1,6 +1,8 @@
 import Link from 'next/link';
+import Image from 'next/image';
 import { LucideIcon, ArrowRight } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import type { SiteImage } from '@/content/site-config';
 
 interface ServiceCardProps {
   icon: LucideIcon;
@@ -8,6 +10,7 @@ interface ServiceCardProps {
   description: string;
   bullets: string[];
   href: string;
+  image?: SiteImage;
 }
 
 export function ServiceCard({
@@ -16,9 +19,22 @@ export function ServiceCard({
   description,
   bullets,
   href,
+  image,
 }: ServiceCardProps) {
   return (
-    <Card className="group h-full">
+    <Card className="group h-full overflow-hidden">
+      {image && (
+        <div className="relative aspect-[16/10] overflow-hidden bg-fog">
+          <Image
+            src={image.src}
+            alt={image.alt}
+            fill
+            className="object-cover"
+            style={{ objectPosition: image.objectPosition ?? 'center' }}
+            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+          />
+        </div>
+      )}
       <CardHeader>
         <div className="mb-4 inline-flex rounded-sm border-[0.5px] border-neutral-200 p-3">
           <Icon className="h-7 w-7 text-ink" />
@@ -37,7 +53,7 @@ export function ServiceCard({
         </ul>
         <Link
           href={href}
-          className="inline-flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.1em] text-ink transition-all group-hover:gap-3 focus-ring rounded-sm"
+          className="inline-flex items-center gap-2 rounded-sm text-[12px] font-medium uppercase tracking-[0.1em] text-ink transition-all focus-ring group-hover:gap-3"
         >
           Learn more
           <ArrowRight className="h-4 w-4" />
