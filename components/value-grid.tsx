@@ -2,43 +2,43 @@
 
 import { motion } from 'framer-motion';
 import {
-  Shield,
-  TrendingUp,
-  Clock,
-  Network,
-  Leaf,
-  CheckCircle2,
+  Phone,
+  Receipt,
+  MessageSquare,
+  Handshake,
+  CalendarDays,
+  Anchor,
 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 const values = [
   {
-    icon: Clock,
+    icon: Phone,
     title: 'One contact',
     description: 'One person throughout, who knows you, the vessel, and the plan.',
   },
   {
-    icon: TrendingUp,
+    icon: Receipt,
     title: 'No surprises',
     description: 'Clear scope and cost before work starts. Fixed retainers, no hidden fees.',
   },
   {
-    icon: Shield,
+    icon: MessageSquare,
     title: 'Honest advice',
     description: 'We tell you what we genuinely think, even when that means doing less.',
   },
   {
-    icon: Network,
+    icon: Handshake,
     title: 'People we trust',
     description: 'Yards and specialists we know first-hand, across the Solent and South Coast.',
   },
   {
-    icon: Leaf,
+    icon: CalendarDays,
     title: 'Seasonal planning',
     description: 'Winter lay-up, spring commissioning, summer support, all covered.',
   },
   {
-    icon: CheckCircle2,
+    icon: Anchor,
     title: 'Right-sized service',
     description: 'No superyacht overheads. Management that fits how you actually use the boat.',
   },
@@ -77,22 +77,20 @@ export function ValueGrid() {
 
         <motion.div
           variants={container}
-          initial="hidden"
+          initial="show"
           whileInView="show"
-          viewport={{ once: true, margin: '-100px' }}
-          className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3"
+          viewport={{ once: true }}
+          className="card-grid mt-16"
         >
           {values.map((value) => (
-            <motion.div key={value.title} variants={item}>
+            <motion.div key={value.title} variants={item} className="h-full">
               <Card className="h-full">
                 <CardHeader>
-                  <div className="mb-4 inline-flex rounded-sm border-[0.5px] border-neutral-200 p-3">
-                    <value.icon className="h-6 w-6 text-ink" />
-                  </div>
+                  <value.icon className="mb-4 h-6 w-6 text-ink" strokeWidth={1.5} />
                   <CardTitle className="text-xl">{value.title}</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  <p className="text-slate">{value.description}</p>
+                  <p className="card-body">{value.description}</p>
                 </CardContent>
               </Card>
             </motion.div>

@@ -27,6 +27,8 @@ export const siteConfig = {
     'Day boats to 90ft, looked after from Solent and Sussex. One contact, clear costs, the vessel ready when you are.',
   themeColor: '#111111',
   backgroundColor: '#ffffff',
+  // true = 1px #e5e5e5 card outline; false = borderless columns
+  cardBorder: true,
   vesselRange: 'day boats to 90ft',
   coverage: {
     label: 'Solent & Sussex',

@@ -111,7 +111,7 @@ export default function ServicesPage() {
       {/* Services Grid */}
       <section className="section-padding bg-fog">
         <div className="container-custom">
-          <div className="grid gap-8 md:grid-cols-2">
+          <div className="card-grid">
             {services.map((service) => (
               <ServiceCard key={service.title} {...service} />
             ))}

@@ -69,6 +69,14 @@
     @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
   }
 
+  .card-grid {
+    @apply mx-auto grid w-full grid-cols-1 items-stretch gap-8 md:grid-cols-2 lg:grid-cols-3;
+  }
+
+  .card-body {
+    @apply text-[16px] font-normal leading-relaxed text-[#444];
+  }
+
   .section-padding {
     @apply py-16 sm:py-20 lg:py-24;
   }

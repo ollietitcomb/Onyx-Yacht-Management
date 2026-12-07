@@ -71,7 +71,7 @@ export function Pricing() {
           </p>
         </div>
 
-        <div className="mt-16 grid gap-8 md:grid-cols-3">
+        <div className="card-grid mt-16">
           {tiers.map((tier, index) => (
             <motion.div
               key={tier.name}
@@ -79,6 +79,7 @@ export function Pricing() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
+              className="h-full"
             >
               <Card
                 className={`flex h-full flex-col ${
@@ -93,9 +94,9 @@ export function Pricing() {
                     </span>
                     <span className="text-slate">{tier.period}</span>
                   </div>
-                  <p className="mt-2 text-sm text-slate">{tier.description}</p>
+                  <p className="mt-2 card-body">{tier.description}</p>
                   {tier.benefit && (
-                    <p className="mt-3 text-sm text-slate leading-relaxed">{tier.benefit}</p>
+                    <p className="mt-3 card-body">{tier.benefit}</p>
                   )}
                 </CardHeader>
                 <CardContent className="flex flex-1 flex-col space-y-6">
@@ -103,7 +104,7 @@ export function Pricing() {
                     {tier.features.map((feature) => (
                       <li key={feature} className="flex items-start gap-3">
                         <Check className="mt-0.5 h-5 w-5 flex-shrink-0 text-ink" />
-                        <span className="text-sm text-slate">{feature}</span>
+                        <span className="card-body">{feature}</span>
                       </li>
                     ))}
                   </ul>

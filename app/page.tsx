@@ -135,7 +135,7 @@ export default function HomePage() {
             </p>
           </div>
 
-          <div className="mt-16 grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="card-grid mt-16">
             {services.map((service) => (
               <ServiceCard key={service.title} {...service} />
             ))}

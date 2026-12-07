@@ -36,17 +36,15 @@ export function ServiceCard({
         </div>
       )}
       <CardHeader>
-        <div className="mb-4 inline-flex rounded-sm border-[0.5px] border-neutral-200 p-3">
-          <Icon className="h-7 w-7 text-ink" />
-        </div>
+        <Icon className="mb-4 h-6 w-6 text-ink" strokeWidth={1.5} />
         <CardTitle className="text-2xl">{title}</CardTitle>
       </CardHeader>
       <CardContent className="space-y-4">
-        <p className="text-slate">{description}</p>
+        <p className="card-body">{description}</p>
         <ul className="space-y-2">
           {bullets.map((bullet, index) => (
-            <li key={index} className="flex items-start gap-2 text-sm text-slate">
-              <span className="mt-1.5 h-1 w-1 flex-shrink-0 rounded-full bg-ink"></span>
+            <li key={index} className="flex items-start gap-2 card-body">
+              <span className="mt-2 h-1 w-1 flex-shrink-0 rounded-full bg-ink"></span>
               <span>{bullet}</span>
             </li>
           ))}

@@ -6,6 +6,15 @@ const nextConfig = {
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [],
   },
+  webpack: (config, { dev }) => {
+    if (dev) {
+      config.watchOptions = {
+        ...config.watchOptions,
+        ignored: ['**/node_modules/**', '**/.git/**', '**/.next/**', '**/photos-raw/**'],
+      };
+    }
+    return config;
+  },
 };
 
 module.exports = withContentlayer(nextConfig);
