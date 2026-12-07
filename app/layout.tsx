@@ -6,6 +6,7 @@ import { defaultMetadata, generateJsonLd } from '@/lib/seo';
 import { siteConfig } from '@/content/site-config';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
+import { MobileStickyCta } from '@/components/mobile-sticky-cta';
 
 const montserrat = Montserrat({
   subsets: ['latin'],
@@ -47,6 +48,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <MobileStickyCta />
         {process.env.VERCEL_ANALYTICS === '1' && <Analytics />}
       </body>
     </html>
