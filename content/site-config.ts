@@ -76,6 +76,42 @@ export const siteConfig = {
       { id: 'winter', label: 'Winter check' },
     ],
   },
+  payg: {
+    heading: 'Pay-as-you-go checks',
+    subcopy: 'From £95. No monthly retainer. We visit, send photos the same day, and tell you what needs doing.',
+    items: [
+      {
+        id: 'vessel',
+        name: 'Vessel check',
+        price: 'From £95',
+        description: 'A visit, photos the same day, and a note of what needs doing.',
+      },
+      {
+        id: 'post-storm',
+        name: 'Post-storm check',
+        price: 'From £95',
+        description: 'After a blow: lines, covers, fenders, and anything obvious.',
+      },
+      {
+        id: 'winter',
+        name: 'Winter check',
+        price: 'From £95',
+        description: 'How she is lying through the winter, with photos to you the same day.',
+      },
+      {
+        id: 'pre-season',
+        name: 'Pre-season check',
+        price: null,
+        description: 'Before you launch. Price on the boat, not a guess.',
+      },
+      {
+        id: 'pre-sale',
+        name: 'Pre-sale check',
+        price: null,
+        description: 'Before you list her. Price on the boat, not a guess.',
+      },
+    ],
+  },
   hero: {
     headline: 'Yacht management, made personal.',
     subcopy:

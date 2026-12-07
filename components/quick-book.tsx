@@ -76,7 +76,7 @@ export function QuickBook() {
   };
 
   return (
-    <section id="quick-book" className="section-padding bg-onyx">
+    <section id="quick-book" className="section-padding scroll-mt-24 bg-onyx">
       <div className="container-custom">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="font-sans text-[38px] font-light tracking-[-0.02em] text-white sm:text-5xl">
