@@ -53,6 +53,17 @@ export const defaultMetadata: Metadata = {
   },
 };
 
+export const noIndexRobots: Metadata['robots'] = {
+  index: false,
+  follow: false,
+  nocache: true,
+  googleBot: {
+    index: false,
+    follow: false,
+    noimageindex: true,
+  },
+};
+
 export function generateJsonLd() {
   return {
     '@context': 'https://schema.org',

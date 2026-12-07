@@ -2,13 +2,19 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { allCaseStudies } from 'contentlayer/generated';
 import { formatDate } from '@/lib/utils';
-import { generateArticleJsonLd } from '@/lib/seo';
+import { generateArticleJsonLd, noIndexRobots } from '@/lib/seo';
 import { useMDXComponent } from 'next-contentlayer/hooks';
 import { Calendar, Ship, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
+import { siteConfig } from '@/content/site-config';
+
+export const dynamicParams = false;
 
 export async function generateStaticParams() {
+  if (!siteConfig.nav.showCaseStudies) {
+    return [];
+  }
   return allCaseStudies.map((caseStudy) => ({
     slug: caseStudy.slug,
   }));
@@ -23,8 +29,10 @@ export async function generateMetadata({
     (caseStudy) => caseStudy.slug === params.slug
   );
 
-  if (!caseStudy) {
-    return {};
+  if (!caseStudy || !siteConfig.nav.showCaseStudies) {
+    return {
+      robots: noIndexRobots,
+    };
   }
 
   return {
@@ -34,6 +42,10 @@ export async function generateMetadata({
 }
 
 export default function CaseStudyPage({ params }: { params: { slug: string } }) {
+  if (!siteConfig.nav.showCaseStudies) {
+    notFound();
+  }
+
   const caseStudy = allCaseStudies.find(
     (caseStudy) => caseStudy.slug === params.slug
   );

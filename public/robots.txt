@@ -3,6 +3,9 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /(marketing)/owner-portal
+Disallow: /owner-portal
+Disallow: /case-studies
+Disallow: /case-studies/*
 
 # Host
 Host: https://onyxyachtmanagement.com

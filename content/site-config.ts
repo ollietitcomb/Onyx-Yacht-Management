@@ -31,6 +31,8 @@ export const siteConfig = {
   cardBorder: true,
   nav: {
     showOwnerLogin: false,
+    showCaseStudies: false,
+    showBlog: false,
   },
   vesselRange: 'day boats to 90ft',
   coverage: {

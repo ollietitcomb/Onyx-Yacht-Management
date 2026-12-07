@@ -2,7 +2,8 @@ import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { allBlogs } from 'contentlayer/generated';
 import { formatDate } from '@/lib/utils';
-import { generateArticleJsonLd } from '@/lib/seo';
+import { generateArticleJsonLd, noIndexRobots } from '@/lib/seo';
+import { siteConfig } from '@/content/site-config';
 import { useMDXComponent } from 'next-contentlayer/hooks';
 import { Calendar, ArrowLeft } from 'lucide-react';
 import Link from 'next/link';
@@ -22,12 +23,15 @@ export async function generateMetadata({
   const post = allBlogs.find((post) => post.slug === params.slug);
 
   if (!post) {
-    return {};
+    return {
+      robots: noIndexRobots,
+    };
   }
 
   return {
     title: post.title,
     description: post.summary,
+    robots: siteConfig.nav.showBlog ? undefined : noIndexRobots,
   };
 }
 

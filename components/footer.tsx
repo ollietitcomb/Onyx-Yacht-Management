@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Logo } from '@/components/logo';
+import { siteConfig } from '@/content/site-config';
 
 const footerLinks = {
   services: [
@@ -10,8 +11,10 @@ const footerLinks = {
   ],
   company: [
     { name: 'About', href: '/about' },
-    { name: 'Case Studies', href: '/case-studies' },
-    { name: 'Blog', href: '/blog' },
+    ...(siteConfig.nav.showCaseStudies
+      ? [{ name: 'Case Studies', href: '/case-studies' }]
+      : []),
+    ...(siteConfig.nav.showBlog ? [{ name: 'Blog', href: '/blog' }] : []),
     { name: 'Contact', href: '/contact' },
     { name: 'Enquire', href: '/contact' },
   ],

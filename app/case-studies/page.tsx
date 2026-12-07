@@ -1,17 +1,25 @@
 import { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import Link from 'next/link';
 import { allCaseStudies } from 'contentlayer/generated';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { formatDate } from '@/lib/utils';
 import { Calendar, Ship } from 'lucide-react';
+import { siteConfig } from '@/content/site-config';
+import { noIndexRobots } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Case Studies',
   description:
     'Real-world examples of how Onyx delivers results for yacht owners.',
+  robots: siteConfig.nav.showCaseStudies ? undefined : noIndexRobots,
 };
 
 export default function CaseStudiesPage() {
+  if (!siteConfig.nav.showCaseStudies) {
+    notFound();
+  }
+
   const sortedCaseStudies = allCaseStudies.sort((a, b) =>
     new Date(b.publishedAt) > new Date(a.publishedAt) ? 1 : -1
   );

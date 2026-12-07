@@ -4,11 +4,14 @@ import { allBlogs } from 'contentlayer/generated';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { formatDate } from '@/lib/utils';
 import { Calendar, Clock } from 'lucide-react';
+import { siteConfig } from '@/content/site-config';
+import { noIndexRobots } from '@/lib/seo';
 
 export const metadata: Metadata = {
   title: 'Blog',
   description:
     'Insights and advice on yacht management, compliance, maintenance, and operations.',
+  robots: siteConfig.nav.showBlog ? undefined : noIndexRobots,
 };
 
 export default function BlogPage() {
