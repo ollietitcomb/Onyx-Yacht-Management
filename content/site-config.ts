@@ -5,6 +5,14 @@ export type SiteImage = {
 };
 
 export const siteConfig = {
+  name: 'Onyx Yacht Management',
+  title: 'Onyx Yacht Management | Yacht management, made personal',
+  description:
+    'Yacht management for UK coastal vessels. Clear costs, one contact, and the boat kept ready to use. Solent and South Coast specialists.',
+  ogDescription:
+    'Day boats to 90ft, looked after from Solent and Sussex. One contact, clear costs, the vessel ready when you are.',
+  themeColor: '#111111',
+  backgroundColor: '#ffffff',
   images: {
     hero: {
       src: '/images/hero-yacht.webp',

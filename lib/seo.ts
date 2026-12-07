@@ -1,30 +1,18 @@
 import { Metadata } from 'next';
+import { siteConfig } from '@/content/site-config';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://onyxyachtmanagement.com';
 
 export const defaultMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: 'Onyx Yacht Management | Yacht management, made personal',
-    template: '%s | Onyx Yacht Management',
+    default: siteConfig.title,
+    template: `%s | ${siteConfig.name}`,
   },
-  description:
-    'Yacht management for UK coastal vessels. Clear costs, one contact, and the boat kept ready to use. Solent and South Coast specialists.',
-  keywords: [
-    'yacht management UK',
-    'Solent yacht management',
-    'South Coast boat management',
-    'Sunseeker management',
-    'Princess yacht management',
-    'Axopar management',
-    'UK boat maintenance',
-    'Hamble yacht services',
-    'MCA coding',
-    'yacht winterisation',
-  ],
-  authors: [{ name: 'Onyx Yacht Management' }],
-  creator: 'Onyx Yacht Management',
-  publisher: 'Onyx Yacht Management',
+  description: siteConfig.description,
+  authors: [{ name: siteConfig.name }],
+  creator: siteConfig.name,
+  publisher: siteConfig.name,
   formatDetection: {
     email: false,
     address: false,
@@ -34,24 +22,22 @@ export const defaultMetadata: Metadata = {
     type: 'website',
     locale: 'en_GB',
     url: siteUrl,
-    siteName: 'Onyx Yacht Management',
-    title: 'Onyx Yacht Management | Yacht management, made personal',
-    description:
-      'Onyx looks after your vessel with clear costs, honest advice, and one contact across the UK and the Med.',
+    siteName: siteConfig.name,
+    title: siteConfig.title,
+    description: siteConfig.ogDescription,
     images: [
       {
         url: '/og-image.png',
         width: 1200,
         height: 630,
-        alt: 'Onyx Yacht Management',
+        alt: siteConfig.name,
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Onyx Yacht Management | UK Coastal Vessel Management (37-90ft)',
-    description:
-      'Yacht management for UK coastal vessels. Clear costs, one contact. Solent and South Coast specialists.',
+    title: siteConfig.title,
+    description: siteConfig.ogDescription,
     images: ['/og-image.png'],
   },
   robots: {
@@ -65,22 +51,16 @@ export const defaultMetadata: Metadata = {
       'max-snippet': -1,
     },
   },
-  icons: {
-    icon: '/favicon.ico',
-    shortcut: '/favicon-16x16.png',
-    apple: '/apple-touch-icon.png',
-  },
 };
 
 export function generateJsonLd() {
   return {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
-    name: 'Onyx Yacht Management',
+    name: siteConfig.name,
     url: siteUrl,
     logo: `${siteUrl}/logo.svg`,
-    description:
-      'Yacht management for UK coastal vessels. Based in the Solent with coverage across the South Coast. One contact. No surprises.',
+    description: siteConfig.description,
     areaServed: ['Solent', 'Hampshire', 'South Coast', 'United Kingdom'],
     telephone: '+44-7950-228858',
     sameAs: [
@@ -109,11 +89,11 @@ export function generateArticleJsonLd(article: {
     dateModified: article.dateModified || article.datePublished,
     author: {
       '@type': 'Organization',
-      name: 'Onyx Yacht Management',
+      name: siteConfig.name,
     },
     publisher: {
       '@type': 'Organization',
-      name: 'Onyx Yacht Management',
+      name: siteConfig.name,
       logo: {
         '@type': 'ImageObject',
         url: `${siteUrl}/logo.svg`,

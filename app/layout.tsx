@@ -1,8 +1,9 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Montserrat } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/react';
 import './globals.css';
 import { defaultMetadata, generateJsonLd } from '@/lib/seo';
+import { siteConfig } from '@/content/site-config';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 
@@ -14,6 +15,10 @@ const montserrat = Montserrat({
 });
 
 export const metadata: Metadata = defaultMetadata;
+
+export const viewport: Viewport = {
+  themeColor: siteConfig.themeColor,
+};
 
 export default function RootLayout({
   children,
