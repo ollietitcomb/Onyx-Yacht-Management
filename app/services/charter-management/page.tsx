@@ -57,7 +57,7 @@ export default function CharterManagementPage() {
             <ul className="mt-8 space-y-3 text-slate">
               <li>• Charter marketing and listings</li>
               <li>• Guest booking and contract management</li>
-              <li>• Charter compliance and MCA coding</li>
+              <li>• Charter compliance</li>
               <li>• Guest logistics and itinerary planning</li>
               <li>• Revenue optimization and yield management</li>
               <li>• Post-charter reporting and feedback</li>

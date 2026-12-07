@@ -72,7 +72,7 @@ export function generateJsonLd() {
     url: siteUrl,
     logo: `${siteUrl}/logo.svg`,
     description: siteConfig.description,
-    areaServed: ['Solent', 'Sussex', 'South Coast', 'London', 'United Kingdom'],
+    areaServed: ['South Coast', 'London', 'United Kingdom'],
     telephone: '+44-7950-228858',
     makesOffer: siteConfig.offers.map((offer) => ({
       '@type': 'Offer',

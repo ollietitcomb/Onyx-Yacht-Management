@@ -35,8 +35,8 @@ export default function OperationalManagementPage() {
             </h1>
           </div>
           <p className="mt-6 max-w-3xl text-lg text-neutral-200">
-            Insurance, paperwork, budgets and suppliers, kept on top of so you
-            do not have to. Clear costs, no surprises.
+            Insurance, budgets and suppliers, kept on top of so you do not
+            have to. Clear costs, no surprises.
           </p>
         </div>
       </section>
@@ -96,7 +96,7 @@ export default function OperationalManagementPage() {
                   <li className="flex items-start gap-3">
                     <Check className="mt-1 h-5 w-5 flex-shrink-0 text-gold" />
                     <span className="text-sm text-slate">
-                      MCA coding and certification
+                      Certificates kept in date
                     </span>
                   </li>
                   <li className="flex items-start gap-3">

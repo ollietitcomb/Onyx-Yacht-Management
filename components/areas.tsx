@@ -1,10 +1,17 @@
-import { marinaList, siteConfig } from '@/content/site-config';
+import { siteConfig } from '@/content/site-config';
 
 export function Areas() {
-  const { areas, travelLine } = siteConfig;
-  const places = marinaList();
-  const mid = Math.ceil(places.length / 2);
-  const columns = [places.slice(0, mid), places.slice(mid)];
+  const { areas, coverage, travelLine } = siteConfig;
+  const columns = [
+    {
+      title: 'South Coast',
+      places: [...coverage.solent, ...coverage.sussex],
+    },
+    {
+      title: 'London',
+      places: coverage.london,
+    },
+  ];
 
   return (
     <section className="section-padding bg-fog">
@@ -17,18 +24,23 @@ export function Areas() {
             {areas.heading}
           </h2>
         </div>
-        <div className="mx-auto mt-12 grid max-w-3xl grid-cols-2 gap-x-8 gap-y-2 sm:gap-x-16">
+        <div className="mx-auto mt-12 grid max-w-3xl grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-16">
           {columns.map((column) => (
-            <ul key={column[0]} className="space-y-2">
-              {column.map((place) => (
-                <li
-                  key={place}
-                  className="text-[16px] font-normal leading-relaxed text-[#444]"
-                >
-                  {place}
-                </li>
-              ))}
-            </ul>
+            <div key={column.title}>
+              <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-neutral-400">
+                {column.title}
+              </p>
+              <ul className="mt-4 space-y-2">
+                {column.places.map((place) => (
+                  <li
+                    key={place}
+                    className="text-[16px] font-normal leading-relaxed text-[#444]"
+                  >
+                    {place}
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
         </div>
         <p className="mx-auto mt-10 max-w-3xl text-[16px] font-normal leading-relaxed text-[#444]">

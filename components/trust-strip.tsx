@@ -9,7 +9,7 @@ const icons = {
 
 export function TrustStrip() {
   return (
-    <section className="border-y border-neutral-200 bg-white">
+    <section className="bg-white">
       <div className="container-custom">
         <ul className="grid grid-cols-1 gap-6 py-8 sm:h-[120px] sm:grid-cols-3 sm:gap-8 sm:py-0">
           {siteConfig.trustStrip.map((item) => {

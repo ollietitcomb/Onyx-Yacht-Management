@@ -23,8 +23,8 @@ export default function CrewManagementPage() {
             </h1>
           </div>
           <p className="mt-6 max-w-3xl text-lg text-neutral-200">
-            Light-touch crew support for owner-run vessels: scheduling, relief
-            cover, and the paperwork kept in order.
+            Light-touch crew support for owner-run vessels: scheduling and
+            relief cover.
           </p>
         </div>
       </section>
@@ -36,7 +36,7 @@ export default function CrewManagementPage() {
           </h2>
           <p className="mt-4 text-slate">
             Most of our vessels are owner-run. Where crew is involved, we keep
-            scheduling, relief cover and paperwork in order so you do not have to.
+            scheduling and relief cover in order so you do not have to.
           </p>
 
           <ul className="mt-8 space-y-4">

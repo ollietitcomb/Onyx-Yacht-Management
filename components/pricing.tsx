@@ -17,7 +17,6 @@ export function Pricing() {
           <h2 className="mt-3 font-sans text-[38px] font-light tracking-[-0.02em] text-ink sm:text-5xl">
             {pricing.heading}
           </h2>
-          <p className="mt-3 text-sm font-normal text-[#444]">{pricing.vat}</p>
           <p className="mt-3 text-lg font-normal text-[#444]">{pricing.subcopy}</p>
         </div>
 

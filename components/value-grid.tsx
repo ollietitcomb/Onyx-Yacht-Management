@@ -30,7 +30,7 @@ const values = [
   {
     icon: Handshake,
     title: 'People we trust',
-    description: 'Yards and specialists we know first-hand, across the Solent and South Coast.',
+    description: 'Yards and specialists we know first-hand, across the South Coast and London.',
   },
   {
     icon: CalendarDays,

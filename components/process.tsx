@@ -7,7 +7,7 @@ const steps = [
     number: '01',
     title: 'Look',
     description:
-      'We go over the vessel, how you use it, the paperwork, and anything that needs attention now.',
+      'We go over the vessel, how you use it, and anything that needs attention now.',
   },
   {
     number: '02',

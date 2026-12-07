@@ -4,7 +4,7 @@ export function HowItStarts() {
   const { howItStarts } = siteConfig;
 
   return (
-    <section className="bg-white py-12 sm:py-14">
+    <section className="section-padding bg-white">
       <div className="container-custom">
         <div className="text-center">
           <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-400">
@@ -14,21 +14,18 @@ export function HowItStarts() {
             {howItStarts.heading}
           </h2>
         </div>
-        <ol className="mt-10 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-center sm:gap-0">
-          {howItStarts.steps.map((step, index) => (
-            <li
-              key={step}
-              className="flex items-center gap-4 text-[16px] font-normal leading-snug text-[#444]"
-            >
-              {index > 0 ? (
-                <span
-                  className="hidden px-5 text-neutral-400 sm:inline"
-                  aria-hidden="true"
-                >
-                  →
-                </span>
-              ) : null}
-              <span>{step}</span>
+        <ol className="mt-12 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          {howItStarts.steps.map((step) => (
+            <li key={step.number}>
+              <p className="font-sans text-[13px] font-medium tabular-nums tracking-[0.12em] text-neutral-400">
+                {step.number}
+              </p>
+              <h3 className="mt-3 font-sans text-[17px] font-medium text-ink">
+                {step.title}
+              </h3>
+              <p className="mt-3 text-[16px] font-normal leading-relaxed text-[#444]">
+                {step.description}
+              </p>
             </li>
           ))}
         </ol>

@@ -110,7 +110,7 @@ export default function AboutPage() {
                 Coverage
               </h2>
               <p className="mt-4 text-lg text-slate">
-                Two bases: {siteConfig.coverage.label}. Based in{' '}
+                {siteConfig.coverage.label}. Based in{' '}
                 {siteConfig.coverage.founderBase}, with Brighton Marina on the
                 doorstep and Swanwick every week.
               </p>

@@ -34,7 +34,7 @@ const services = [
     icon: FileText,
     title: 'Operational Management',
     description:
-      'Insurance, paperwork, budgets and suppliers, kept on top of so you do not have to.',
+      'Insurance, budgets and suppliers, kept on top of so you do not have to.',
     bullets: [
       'Insurance procurement & claims',
       'VAT & flag state compliance',
@@ -47,7 +47,7 @@ const services = [
     icon: Users,
     title: 'Crew Management',
     description:
-      'Light-touch crew support for owner-run vessels: scheduling, relief cover, and paperwork.',
+      'Light-touch crew support for owner-run vessels: scheduling and relief cover.',
     bullets: [
       'Crew recruitment & vetting',
       'Payroll & contract administration',

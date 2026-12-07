@@ -41,7 +41,7 @@ export default function ConciergePage() {
 
           <ul className="mt-8 space-y-4">
             {[
-              'Marina and berth bookings across the Solent and Sussex',
+              'Marina and berth bookings on the South Coast and in London',
               'Provisioning and logistics coordination',
               'Guest itinerary planning and recommendations',
               'Restaurant and event reservations',

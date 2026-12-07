@@ -39,11 +39,11 @@ export const siteConfig = {
       { name: 'About', href: '/about' },
       { name: 'Contact', href: '/contact' },
     ],
-    headerCta: { text: 'Book a £95 check', href: '/?service=boat-check#quick-book' },
+    headerCta: { text: 'Book a £95 check', href: '/#quick-book' },
   },
   vesselRange: 'day boats to 90ft',
   coverage: {
-    label: 'Solent & Sussex',
+    label: 'South Coast & London',
     founderBase: 'Hove',
     solent: [
       'Swanwick',
@@ -96,8 +96,8 @@ export const siteConfig = {
   pricing: {
     label: 'Pricing',
     heading: 'How much help do you want?',
-    subcopy: 'Motorboats and motor yachts on the South Coast and in London.',
-    vat: 'All prices include VAT',
+    subcopy:
+      'Motorboats and motor yachts on the South Coast and in London. All prices include VAT.',
     arranged: 'Also arranged: valets, lift-outs, antifouling, boat moves',
     london: 'London: £30 travel per visit',
     cards: [
@@ -113,10 +113,7 @@ export const siteConfig = {
           'Interior, bilges and engine bay',
           'Photos the same day',
         ],
-        addOns: [
-          'Engine run £40 (afloat, with your go-ahead)',
-          'Wash-down, quoted',
-        ],
+        addOns: ['Engine run £40', 'Wash-down, quoted'],
         cta: {
           text: 'Book a check',
           href: '?service=boat-check#quick-book',
@@ -127,7 +124,7 @@ export const siteConfig = {
         id: 'monthly-care',
         name: 'Monthly care',
         tagline: 'Checked, started and cleaned',
-        price: '£195/month',
+        price: 'From £195/month',
         priceNote: 'up to 40ft · larger boats quoted',
         featured: true,
         featuredLabel: 'MOST POPULAR',
@@ -136,7 +133,7 @@ export const siteConfig = {
           'Engines run every visit',
           'Wash-down every visit',
           'Photos the same day',
-          'We arrange any work we find',
+          'We arrange any work and deal with the contractors',
         ],
         cta: {
           text: 'Start monthly care',
@@ -153,8 +150,8 @@ export const siteConfig = {
         includes: [
           'A visit every week',
           'Engines run, boat kept clean',
-          'Servicing and yard work run for you',
-          'Paperwork and crew handled',
+          'Yards and contractors coordinated for you',
+          'Crew arranged when you need them',
         ],
         cta: {
           text: 'Arrange a call',
@@ -171,8 +168,8 @@ export const siteConfig = {
   ],
   trustStrip: [
     { icon: 'user', text: 'One person who knows your boat' },
-    { icon: 'camera', text: 'Photos the same day' },
-    { icon: 'wrench', text: 'We arrange the work' },
+    { icon: 'camera', text: 'Photos after every visit' },
+    { icon: 'wrench', text: 'We deal with the yards and contractors' },
   ],
   photoReports: {
     label: 'Photo reports',
@@ -242,13 +239,33 @@ export const siteConfig = {
     ],
   },
   howItStarts: {
-    label: 'How it starts',
-    heading: 'How it starts',
+    label: 'How it works',
+    heading: 'Simple from the first call',
     steps: [
-      'Book',
-      'We visit',
-      'You get photos',
-      'We sort anything that needs doing',
+      {
+        number: '01',
+        title: 'Book',
+        description:
+          'Tell us the boat, the marina and when. WhatsApp, phone or the form.',
+      },
+      {
+        number: '02',
+        title: 'We visit',
+        description:
+          'We collect the keys, check the boat over and run the engines if you want.',
+      },
+      {
+        number: '03',
+        title: 'You get photos',
+        description:
+          'Pictures and a short note the same day, so you see what we saw.',
+      },
+      {
+        number: '04',
+        title: 'We sort it',
+        description:
+          'We quote it, book the yard or contractor, and check the work. Nothing happens without your OK.',
+      },
     ],
   },
   areas: {
@@ -256,11 +273,11 @@ export const siteConfig = {
     heading: 'Areas we cover',
   },
   hero: {
-    eyebrow: 'Solent & Sussex',
-    headline: "We look after your boat, so it's ready when you are.",
+    eyebrow: 'South Coast & London',
+    headline: 'We look after your boat.',
     subcopy:
-      "Checks, servicing, yard work and paperwork for day boats to 90ft. We visit, send you photos the same day, and deal with the yards.",
-    primaryCta: { text: 'Book a £95 check', href: '/?service=boat-check#quick-book' },
+      "Checked, started and cleaned while you're away. Photos the same day.",
+    primaryCta: { text: 'Book a £95 check', href: '#quick-book' },
     secondaryCta: { text: 'See prices', href: '#pricing' },
   },
   founder: {
@@ -269,7 +286,7 @@ export const siteConfig = {
     credentials: 'RYA Yachtmaster Offshore and Powerboat Instructor',
     hasPhoto: false,
     paragraphs: [
-      "I'm Ollie Titcomb. RYA Yachtmaster Offshore and Powerboat Instructor. I live in Hove, with Brighton Marina on the doorstep, and I'm on the pontoon at Swanwick every week covering the Solent and Sussex.",
+      "I'm Ollie Titcomb. RYA Yachtmaster Offshore and Powerboat Instructor. I live in Hove, with Brighton Marina on the doorstep, and I'm on the pontoon at Swanwick every week covering the South Coast and London.",
       'You deal with me, not a rota. A larger firm will pass your vessel between desks. I know the boat, I know the yards, and I pick up the phone.',
     ],
   },
