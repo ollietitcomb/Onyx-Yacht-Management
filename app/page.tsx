@@ -115,8 +115,8 @@ export default function HomePage() {
       <Hero
         headline={siteConfig.hero.headline}
         subcopy={siteConfig.hero.subcopy}
-        primaryCta={{ text: 'Enquire', href: '/contact' }}
-        secondaryCta={{ text: 'Explore services', href: '/services' }}
+        primaryCta={siteConfig.hero.primaryCta}
+        secondaryCta={siteConfig.hero.secondaryCta}
       />
 
       <ValueGrid />
@@ -193,8 +193,8 @@ export default function HomePage() {
 
       <Pricing />
 
-      {/* Final CTA */}
-      <section className="section-padding bg-onyx grain-overlay">
+      {/* Final CTA — id used by the hero until Quick Book lands in Phase C */}
+      <section id="quick-book" className="section-padding bg-onyx grain-overlay">
         <div className="container-custom relative z-10 text-center">
           <h2 className="font-sans text-[38px] font-light tracking-[-0.02em] text-white sm:text-5xl">
             Tell us about your vessel.

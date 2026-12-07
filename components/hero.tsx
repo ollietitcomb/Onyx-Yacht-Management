@@ -22,7 +22,7 @@ export function Hero({
 }: HeroProps) {
   return (
     <section className="relative overflow-hidden">
-      <div className="absolute inset-0">
+      <div className="relative h-[52vw] min-h-[240px] max-h-[380px] md:absolute md:inset-0 md:h-auto md:max-h-none md:min-h-full">
         <Image
           src={backgroundImage}
           alt={siteConfig.images.hero.alt}
@@ -42,11 +42,10 @@ export function Hero({
             }
           }
         `}</style>
-        <div className="absolute inset-0 hidden md:block bg-[linear-gradient(to_right,rgba(0,0,0,0.60)_0%,rgba(0,0,0,0.38)_38%,rgba(0,0,0,0.08)_52%,transparent_55%)]" />
-        <div className="absolute inset-0 md:hidden bg-[linear-gradient(to_right,rgba(0,0,0,0.60)_0%,rgba(0,0,0,0.42)_48%,rgba(0,0,0,0.12)_72%,transparent_88%)]" />
+        <div className="absolute inset-0 hidden md:block bg-[linear-gradient(to_right,rgba(0,0,0,0.70)_0%,rgba(0,0,0,0.48)_28%,rgba(0,0,0,0.16)_42%,transparent_50%)]" />
       </div>
 
-      <div className="relative mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-28 lg:py-32">
+      <div className="relative bg-ink px-4 py-10 md:bg-transparent md:mx-auto md:max-w-7xl md:px-8 md:py-28 lg:py-32">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -59,20 +58,20 @@ export function Hero({
           <h1 className="text-[38px] font-light leading-[1.12] tracking-[-0.02em] text-white md:text-[52px] lg:text-[58px]">
             {headline}
           </h1>
-          <p className="mt-6 max-w-md text-[16px] font-light leading-relaxed text-white/80 md:text-[17px]">
+          <p className="mt-6 max-w-md text-[16px] font-normal leading-relaxed text-white/85 md:text-[17px]">
             {subcopy}
           </p>
           <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
             <Link
               href={primaryCta.href}
-              className="inline-flex items-center justify-center border border-white bg-white px-5 py-2.5 text-[12px] font-medium uppercase tracking-[0.1em] text-ink transition-colors duration-150 hover:bg-transparent hover:text-white"
+              className="inline-flex min-h-[44px] items-center justify-center border border-white bg-white px-5 py-2.5 text-[12px] font-medium uppercase tracking-[0.1em] text-ink transition-colors duration-150 hover:bg-transparent hover:text-white"
             >
               {primaryCta.text}
             </Link>
             {secondaryCta && (
               <Link
                 href={secondaryCta.href}
-                className="inline-flex items-center justify-center border border-white/80 bg-transparent px-5 py-2.5 text-[12px] font-medium uppercase tracking-[0.1em] text-white transition-colors duration-150 hover:bg-white hover:text-ink"
+                className="inline-flex min-h-[44px] items-center justify-center border border-white/80 bg-transparent px-5 py-2.5 text-[12px] font-medium uppercase tracking-[0.1em] text-white transition-colors duration-150 hover:bg-white hover:text-ink"
               >
                 {secondaryCta.text}
               </Link>

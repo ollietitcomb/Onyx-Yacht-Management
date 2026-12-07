@@ -29,6 +29,9 @@ export const siteConfig = {
   backgroundColor: '#ffffff',
   // true = 1px #e5e5e5 card outline; false = borderless columns
   cardBorder: true,
+  nav: {
+    showOwnerLogin: false,
+  },
   vesselRange: 'day boats to 90ft',
   coverage: {
     label: 'Solent & Sussex',
@@ -56,7 +59,9 @@ export const siteConfig = {
   hero: {
     headline: 'Yacht management, made personal.',
     subcopy:
-      'From day boats to 90ft. Clear costs, one contact, and the vessel kept ready to use across the Solent, South Coast, and beyond.',
+      'Day boats to 90ft across the Solent and Sussex. One contact, clear costs, and your boat ready when you are.',
+    primaryCta: { text: 'Book a £95 check', href: '#quick-book' },
+    secondaryCta: { text: 'See management plans', href: '#pricing' },
   },
   founder: {
     showFounder: false,
@@ -93,8 +98,8 @@ export const siteConfig = {
     hero: {
       src: '/images/hero-yacht.webp',
       alt: 'Dark-hulled motor yacht alongside in a marina',
-      objectPosition: '58% 42%',
-      objectPositionMobile: '40% 46%',
+      objectPosition: '62% 42%',
+      objectPositionMobile: '55% 48%',
     } satisfies SiteImage,
     founder: {
       src: '/images/founder.jpg',

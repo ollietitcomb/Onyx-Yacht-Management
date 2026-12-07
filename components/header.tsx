@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
 import { Logo } from '@/components/logo';
+import { siteConfig } from '@/content/site-config';
 
 const navigation = [
   { name: 'Services', href: '/services' },
@@ -68,12 +69,14 @@ export function Header() {
         </nav>
 
         <div className="hidden items-center gap-5 md:flex">
-          <span
-            className="cursor-not-allowed text-[10px] uppercase tracking-[0.16em] text-neutral-300"
-            title="Coming soon"
-          >
-            Owner login
-          </span>
+          {siteConfig.nav.showOwnerLogin ? (
+            <span
+              className="cursor-not-allowed text-[10px] uppercase tracking-[0.16em] text-neutral-300"
+              title="Coming soon"
+            >
+              Owner login
+            </span>
+          ) : null}
           <Link
             href="/contact"
             className="rounded-sm border-[0.5px] border-ink px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.1em] text-ink transition-colors duration-150 hover:bg-ink hover:text-white lg:px-5"

@@ -28,6 +28,7 @@ JOBS: list[Job] = [
         "source": "E0AA5455-DD40-4EEE-B802-979B621DD786_1_105_c.jpeg",
         "output": "hero-yacht.webp",
         "max_width": 2400,
+        "flip_x": True,
         "alt": "Dark-hulled motor yacht alongside in a marina",
     },
     {
@@ -179,6 +180,8 @@ def process(job: Job) -> str:
 
     if job.get("crop"):
         image = image.crop(frac_box(image.size, job["crop"]))
+    if job.get("flip_x"):
+        image = ImageOps.mirror(image)
 
     image = resize_max_width(image, job["max_width"])
     dest = OUT / job["output"]
