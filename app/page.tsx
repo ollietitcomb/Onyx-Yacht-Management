@@ -106,8 +106,8 @@ const services = [
 
 const reportShots: SiteImage[] = [
   images.reports.galley,
-  images.reports.electrics,
-  images.reports.sample,
+  images.reports.yard,
+  images.reports.covers,
 ];
 
 export default function HomePage() {

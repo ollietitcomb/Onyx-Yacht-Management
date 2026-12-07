@@ -85,9 +85,11 @@ export const siteConfig = {
     },
   ] satisfies TestimonialItem[],
   images: {
+    showBands: false,
     hero: {
       src: '/images/hero-yacht.webp',
       alt: 'Motor yacht on a marina berth in late sun',
+      objectPosition: 'center',
     } satisfies SiteImage,
     founder: {
       src: '/images/founder.jpg',
@@ -97,22 +99,22 @@ export const siteConfig = {
       technical: {
         src: '/images/service-technical.webp',
         alt: 'Twin outboards on a coastal motor yacht during a yard visit',
-        objectPosition: 'center 28%',
+        objectPosition: 'center 22%',
       },
       operational: {
         src: '/images/service-operational.webp',
         alt: 'Battery bank photographed during a vessel check',
-        objectPosition: 'center 48%',
+        objectPosition: 'center 45%',
       },
       crew: {
         src: '/images/service-crew.webp',
         alt: 'Motor yacht alongside a marina pontoon, ready to go',
-        objectPosition: 'center 48%',
+        objectPosition: 'center',
       },
       logistics: {
         src: '/images/service-logistics.webp',
         alt: 'Motor yacht in a travel hoist above a South Coast marina',
-        objectPosition: 'center 32%',
+        objectPosition: 'center 38%',
       },
       charter: {
         src: '/images/service-charter.webp',
@@ -122,7 +124,7 @@ export const siteConfig = {
       advisory: {
         src: '/images/service-advisory.webp',
         alt: 'Motor yacht on her berth between marina pontoons',
-        objectPosition: 'center 42%',
+        objectPosition: 'center 40%',
       },
     } satisfies Record<string, SiteImage>,
     reports: {
@@ -131,15 +133,15 @@ export const siteConfig = {
         alt: 'Galley sink and hob photographed on a vessel check',
         objectPosition: 'center',
       },
-      electrics: {
-        src: '/images/report-electrics.webp',
-        alt: '12V batteries photographed during a vessel check',
-        objectPosition: 'center 48%',
+      yard: {
+        src: '/images/report-yard.webp',
+        alt: 'Motor yacht on the hard during a yard visit',
+        objectPosition: 'center',
       },
-      sample: {
-        src: '/images/report-sample.webp',
-        alt: 'Fluid sample taken during a vessel check on the pontoon',
-        objectPosition: 'center 40%',
+      covers: {
+        src: '/images/report-covers.webp',
+        alt: 'Cockpit covers on during a vessel check',
+        objectPosition: 'center',
       },
     } satisfies Record<string, SiteImage>,
     bands: {

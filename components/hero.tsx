@@ -27,12 +27,14 @@ export function Hero({
           src={backgroundImage}
           alt={siteConfig.images.hero.alt}
           fill
-          className="object-cover object-[center_58%]"
+          className="object-cover"
+          style={{ objectPosition: siteConfig.images.hero.objectPosition ?? 'center' }}
           priority
           quality={90}
           sizes="100vw"
         />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.58)_0%,rgba(0,0,0,0.22)_100%)]" />
+        <div className="absolute inset-0 hidden md:block bg-[linear-gradient(to_right,rgba(0,0,0,0.60)_0%,rgba(0,0,0,0.38)_38%,rgba(0,0,0,0.08)_52%,transparent_55%)]" />
+        <div className="absolute inset-0 md:hidden bg-[linear-gradient(to_right,rgba(0,0,0,0.60)_0%,rgba(0,0,0,0.42)_48%,rgba(0,0,0,0.12)_72%,transparent_88%)]" />
       </div>
 
       <div className="relative mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-28 lg:py-32">
