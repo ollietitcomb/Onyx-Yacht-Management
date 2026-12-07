@@ -169,6 +169,92 @@ export const siteConfig = {
     { name: 'Engine run add-on', price: '40' },
     { name: 'Monthly care', price: '195', unitText: 'MONTH' },
   ],
+  trustStrip: [
+    { icon: 'user', text: 'One person who knows your boat' },
+    { icon: 'camera', text: 'Photos the same day' },
+    { icon: 'wrench', text: 'We arrange the work' },
+  ],
+  photoReports: {
+    label: 'Photo reports',
+    heading: 'What you get after every visit',
+    photos: [
+      {
+        src: '/images/report-clip.jpg',
+        alt: 'Cover clip photographed on a vessel check',
+        objectPosition: 'center',
+      },
+      {
+        src: '/images/report-helm.jpg',
+        alt: 'View forward from the helm during a visit',
+        objectPosition: 'center',
+      },
+      {
+        src: '/images/report-berth.jpg',
+        alt: 'Bow, lines and fenders photographed on a visit',
+        objectPosition: 'center',
+      },
+    ] satisfies SiteImage[],
+  },
+  lookAfter: {
+    label: 'Services',
+    heading: 'What we look after',
+    cards: [
+      {
+        title: 'Checks and engine runs',
+        line: 'Keys collected, boat checked, engines started.',
+        href: '/services/technical-management',
+        image: {
+          src: '/images/look-after-checks.jpg',
+          alt: 'Outboard photographed during a boat check',
+          objectPosition: 'center',
+        } satisfies SiteImage,
+      },
+      {
+        title: 'Cleaning and valeting',
+        line: 'Wash-downs, interior cleans and full valets.',
+        href: '/services/concierge',
+        image: {
+          src: '/images/look-after-valet.jpg',
+          alt: 'Wash-down kit on the pontoon',
+          objectPosition: 'center',
+        } satisfies SiteImage,
+      },
+      {
+        title: 'Yard work and servicing',
+        line: 'Lift-outs, antifouling and servicing, booked and overseen.',
+        href: '/services/technical-management',
+        image: {
+          src: '/images/look-after-yard.jpg',
+          alt: 'Motor yachts on the hard during yard work',
+          objectPosition: 'center 40%',
+        } satisfies SiteImage,
+      },
+      {
+        title: 'Moves and handovers',
+        line: 'Boat moves, deliveries, and help buying or selling.',
+        href: '/services/operational-management',
+        image: {
+          src: '/images/look-after-moves.jpg',
+          alt: 'Motor boat alongside, ready to move',
+          objectPosition: 'center',
+        } satisfies SiteImage,
+      },
+    ],
+  },
+  howItStarts: {
+    label: 'How it starts',
+    heading: 'How it starts',
+    steps: [
+      'Book',
+      'We visit',
+      'You get photos',
+      'We sort anything that needs doing',
+    ],
+  },
+  areas: {
+    label: 'Coverage',
+    heading: 'Areas we cover',
+  },
   hero: {
     eyebrow: 'Solent & Sussex',
     headline: "We look after your boat, so it's ready when you are.",

@@ -116,6 +116,62 @@ JOBS: list[Job] = [
         "crop": (0.0, 0.0, 0.42, 0.72),
         "alt": "Outboard and pontoon at a South Coast marina",
     },
+    {
+        "id": 42,
+        "source": "B98A8E5F-76C7-4E7F-A691-5C19B8C09D5B_1_105_c.jpeg",
+        "output": "report-clip.jpg",
+        "max_width": 1200,
+        "crop": (0.28, 0.22, 0.88, 0.58),
+        "alt": "Cover clip photographed on a vessel check",
+    },
+    {
+        "id": 48,
+        "source": "D544EE92-341C-4C41-B657-A7C092171EF1_1_105_c.jpeg",
+        "output": "report-helm.jpg",
+        "max_width": 1200,
+        "crop": (0.0, 0.22, 1.0, 0.56),
+        "alt": "View forward from the helm during a visit",
+    },
+    {
+        "id": 45,
+        "source": "C9783D0C-FDF7-4C64-A4E0-86331C7B113E_1_105_c.jpeg",
+        "output": "report-berth.jpg",
+        "max_width": 1200,
+        "crop": (0.0, 0.22, 1.0, 0.70),
+        "alt": "Bow, lines and fenders photographed on a visit",
+    },
+    {
+        "id": 11,
+        "source": "4EE5E335-E242-43CA-B16B-77ED29843D43_1_105_c.jpeg",
+        "output": "look-after-checks.jpg",
+        "max_width": 1200,
+        "crop": (0.02, 0.14, 0.95, 0.50),
+        "alt": "Outboard photographed during a boat check",
+    },
+    {
+        "id": 58,
+        "source": "FE6BF301-E710-45C4-B0EE-A596890F1047_4_5005_c.jpeg",
+        "output": "look-after-valet.jpg",
+        "max_width": 1200,
+        "crop": (0.0, 0.22, 1.0, 0.70),
+        "alt": "Wash-down kit on the pontoon",
+    },
+    {
+        "id": 18,
+        "source": "6424481C-1357-4A7A-AE27-1DD2C1B390D8_1_105_c.jpeg",
+        "output": "look-after-yard.jpg",
+        "max_width": 1200,
+        "crop": (0.40, 0.46, 1.0, 0.86),
+        "alt": "Motor yachts on the hard during yard work",
+    },
+    {
+        "id": 6,
+        "source": "233BFF35-C707-40E6-8A76-CE4EE52F05F8_1_105_c.jpeg",
+        "output": "look-after-moves.jpg",
+        "max_width": 1200,
+        "crop": (0.0, 0.28, 1.0, 0.75),
+        "alt": "Motor boat alongside, ready to move",
+    },
 ]
 
 
@@ -148,11 +204,14 @@ def resize_max_width(image: Image.Image, max_width: int) -> Image.Image:
     return image.resize((max_width, nh), Image.Resampling.LANCZOS)
 
 
-def write_webp(image: Image.Image, dest: Path) -> None:
+def write_image(image: Image.Image, dest: Path) -> None:
     dest.parent.mkdir(parents=True, exist_ok=True)
     clean = Image.new("RGB", image.size)
     clean.paste(image)
-    clean.save(dest, "WEBP", quality=82, method=6, exact=True)
+    if dest.suffix.lower() in {'.jpg', '.jpeg'}:
+        clean.save(dest, "JPEG", quality=85, optimize=True)
+    else:
+        clean.save(dest, "WEBP", quality=82, method=6, exact=True)
 
 
 def write_founder_placeholder() -> None:
@@ -184,7 +243,7 @@ def process(job: Job) -> str:
 
     image = resize_max_width(image, job["max_width"])
     dest = OUT / job["output"]
-    write_webp(image, dest)
+    write_image(image, dest)
     print(
         f"{job['output']:28}  {image.size[0]}x{image.size[1]}  {status:14}  from {path.name}"
     )
@@ -207,6 +266,13 @@ def main() -> None:
     stale = [
         OUT / "report-electrics.webp",
         OUT / "report-sample.webp",
+        OUT / "report-clip.webp",
+        OUT / "report-helm.webp",
+        OUT / "report-berth.webp",
+        OUT / "look-after-checks.webp",
+        OUT / "look-after-valet.webp",
+        OUT / "look-after-yard.webp",
+        OUT / "look-after-moves.webp",
     ]
     for path in stale:
         if path.exists():
