@@ -83,6 +83,68 @@ export const siteConfig = {
       { id: 'winter', label: 'Winter check' },
     ],
   },
+  collectionUrl: 'https://www.onyxcollection.co',
+  retainers: {
+    label: 'Pricing',
+    heading: 'Monthly management',
+    subcopy: 'A fixed monthly fee, agreed up front. One contact for everything.',
+    footnote:
+      "Guide prices for UK-based boats. We'll confirm a fixed fee once we've seen the boat and how you use it. Just need a one-off check?",
+    footnoteLink: { text: 'Checks start at £95.', href: '#quick-book' },
+    cta: { text: 'Talk about management', href: '/contact' },
+    tiers: [
+      {
+        name: 'Day boats & sports cruisers',
+        size: 'Up to 40ft',
+        price: 'From £350',
+        period: '/month',
+        intro:
+          "We keep your boat ready to use all season, and sort the jobs you don't have time for.",
+        features: [
+          'A visit every month, with photos',
+          'Servicing, antifouling, valeting and winter lay-up booked and managed',
+          'Safety kit checked and kept in date',
+          'We deal with insurers and surveyors',
+          'A condition report every quarter, with what needs doing and what can wait',
+        ],
+      },
+      {
+        name: 'Coastal cruisers',
+        size: '40–65ft',
+        price: 'From £950',
+        period: '/month',
+        intro:
+          'For motor yachts with more systems, more paperwork and more to go wrong.',
+        features: [
+          'Everything in Day boats, plus:',
+          'We manage all technical work and contractors',
+          'MCA coding support',
+          'Berth and marina admin handled',
+          'Crew arranged when you need them',
+        ],
+        highlighted: true,
+      },
+      {
+        name: 'Large yachts',
+        size: '65–90ft',
+        price: 'From £2,200',
+        period: '/month',
+        intro:
+          'For bigger yachts with crew, refits and a proper annual budget.',
+        features: [
+          'Everything in Coastal cruisers, plus:',
+          'Crew management',
+          'Refit and yard periods overseen on your behalf',
+          'Annual budget and spend tracking',
+          {
+            prefix: 'Charter set-up through ',
+            linkText: 'Onyx Collection',
+            suffix: ', if you want the boat to earn',
+          },
+        ],
+      },
+    ],
+  },
   payg: {
     heading: 'Pay-as-you-go checks',
     subcopy: 'From £95. No monthly retainer. We visit, send photos the same day, and tell you what needs doing.',

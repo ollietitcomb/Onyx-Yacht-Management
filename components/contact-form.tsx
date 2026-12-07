@@ -136,7 +136,7 @@ export function ContactForm() {
           <Input
             id="loa"
             {...register('loa')}
-            placeholder="65ft / 20m"
+            placeholder="45ft"
           />
         </div>
 
