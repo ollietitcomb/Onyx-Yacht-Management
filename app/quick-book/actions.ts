@@ -6,14 +6,15 @@ import { sendQuickBookEmail } from '@/lib/mailer';
 import { headers } from 'next/headers';
 import { siteConfig } from '@/content/site-config';
 
-const checkIds = siteConfig.quickBook.checks.map((check) => check.id) as [
+const serviceIds = siteConfig.quickBook.services.map((service) => service.id) as [
   string,
   ...string[],
 ];
 
 const quickBookSchema = z.object({
-  checkType: z.enum(checkIds),
+  service: z.enum(serviceIds),
   marina: z.string().min(2),
+  boatLength: z.string().min(1),
   name: z.string().min(2),
   phone: z.string().min(7),
   notes: z.string().optional(),
@@ -35,13 +36,15 @@ export async function submitQuickBook(data: unknown) {
       return { success: false, error: 'Too many requests. Please try again later.' };
     }
 
-    const checkLabel =
-      siteConfig.quickBook.checks.find((check) => check.id === validated.checkType)
-        ?.label ?? validated.checkType;
+    const serviceLabel =
+      siteConfig.quickBook.services.find(
+        (service) => service.id === validated.service
+      )?.label ?? validated.service;
 
     const sent = await sendQuickBookEmail({
-      checkType: checkLabel,
+      service: serviceLabel,
       marina: validated.marina,
+      boatLength: validated.boatLength,
       name: validated.name,
       phone: validated.phone,
       notes: validated.notes,

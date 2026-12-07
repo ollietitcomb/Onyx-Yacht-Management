@@ -28,7 +28,7 @@ const pillars = [
     icon: Shield,
     title: 'No surprises',
     description:
-      'Clear scope and cost before anything starts. Fixed retainers, open communication, and honest reporting. Always.',
+      'Clear scope and cost before anything starts. Open communication, and honest reporting. Always.',
   },
 ];
 

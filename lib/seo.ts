@@ -72,8 +72,24 @@ export function generateJsonLd() {
     url: siteUrl,
     logo: `${siteUrl}/logo.svg`,
     description: siteConfig.description,
-    areaServed: ['Solent', 'Sussex', 'South Coast', 'United Kingdom'],
+    areaServed: ['Solent', 'Sussex', 'South Coast', 'London', 'United Kingdom'],
     telephone: '+44-7950-228858',
+    makesOffer: siteConfig.offers.map((offer) => ({
+      '@type': 'Offer',
+      name: offer.name,
+      price: offer.price,
+      priceCurrency: 'GBP',
+      ...('unitText' in offer && offer.unitText
+        ? {
+            priceSpecification: {
+              '@type': 'UnitPriceSpecification',
+              price: offer.price,
+              priceCurrency: 'GBP',
+              unitText: offer.unitText,
+            },
+          }
+        : {}),
+    })),
     sameAs: [
       // Add social media URLs when available
       // 'https://www.linkedin.com/company/onyx-yacht-management',

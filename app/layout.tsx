@@ -7,6 +7,7 @@ import { siteConfig } from '@/content/site-config';
 import { Header } from '@/components/header';
 import { Footer } from '@/components/footer';
 import { MobileStickyCta } from '@/components/mobile-sticky-cta';
+import { SeasonalBanner } from '@/components/seasonal-banner';
 
 const montserrat = Montserrat({
   subsets: ['latin'],
@@ -43,6 +44,7 @@ export default function RootLayout({
         >
           Skip to main content
         </a>
+        <SeasonalBanner />
         <Header />
         <main id="main-content" className="flex-1">
           {children}

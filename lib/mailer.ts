@@ -11,8 +11,9 @@ export type ContactFormData = {
 };
 
 export type QuickBookData = {
-  checkType: string;
+  service: string;
   marina: string;
+  boatLength: string;
   name: string;
   phone: string;
   notes?: string;
@@ -106,7 +107,8 @@ export async function sendQuickBookEmail(data: QuickBookData): Promise<boolean> 
   }
 
   const rows: Array<[string, string]> = [
-    ['Check type', data.checkType],
+    ['Service', data.service],
+    ['Boat length (ft)', data.boatLength],
     ['Marina', data.marina],
     ['Name', data.name],
     ['Phone', data.phone],
@@ -115,7 +117,7 @@ export async function sendQuickBookEmail(data: QuickBookData): Promise<boolean> 
 
   const html = `
     <div style="font-family: Arial, Helvetica, sans-serif; color: #111;">
-      <h2 style="font-weight: 400;">New £95 check booking</h2>
+      <h2 style="font-weight: 400;">New booking</h2>
       <table style="border-collapse: collapse;">
         ${rows
           .map(
@@ -141,7 +143,7 @@ export async function sendQuickBookEmail(data: QuickBookData): Promise<boolean> 
     const { data: sendData, error } = await resend.emails.send({
       from: FROM_EMAIL,
       to: [TO_EMAIL],
-      subject: `£95 check - ${data.checkType} - ${data.marina}`,
+      subject: `${data.service} - ${data.marina}`,
       html,
       text,
     });

@@ -22,9 +22,9 @@ export const siteConfig = {
   name: 'Onyx Yacht Management',
   title: 'Onyx Yacht Management | Yacht management, made personal',
   description:
-    'Yacht management for day boats to 90ft. Clear costs, one contact, and the boat kept ready to use. Solent and Sussex.',
+    'Boat checks from £95 and monthly care from £195, VAT included. Motorboats and motor yachts on the South Coast and in London.',
   ogDescription:
-    'Day boats to 90ft, looked after from Solent and Sussex. One contact, clear costs, the vessel ready when you are.',
+    'Boat checks from £95. Monthly care from £195. Motorboats and motor yachts on the South Coast and in London.',
   themeColor: '#111111',
   backgroundColor: '#ffffff',
   // true = 1px #e5e5e5 card outline; false = borderless columns
@@ -35,11 +35,11 @@ export const siteConfig = {
     showBlog: false,
     items: [
       { name: 'Services', href: '/services' },
-      { name: 'Pricing', href: '/#pricing' },
+      { name: 'Pricing', href: '/pricing' },
       { name: 'About', href: '/about' },
       { name: 'Contact', href: '/contact' },
     ],
-    headerCta: { text: 'Book a £95 check', href: '/#quick-book' },
+    headerCta: { text: 'Book a £95 check', href: '/?service=boat-check#quick-book' },
   },
   vesselRange: 'day boats to 90ft',
   coverage: {
@@ -62,6 +62,7 @@ export const siteConfig = {
       'Chichester',
       'Littlehampton',
     ],
+    london: ['London'],
   },
   travelLine:
     "Further afield? We'll travel. Deliveries, inspections and support anywhere in the UK, Europe or the Med, quoted per job.",
@@ -71,123 +72,110 @@ export const siteConfig = {
     phoneTel: '+447950228858',
     whatsapp: '447950228858',
   },
+  banner: {
+    show: true,
+    text: 'Winter boat checks from £95. Photos the same day.',
+    href: '/?service=boat-check#quick-book',
+  },
   quickBook: {
-    heading: 'Book a £95 check',
+    heading: 'Book a visit',
     subcopy:
-      'Vessel, post-storm or winter. We visit, send you photos the same day, and tell you what needs doing.',
-    submitLabel: 'Book this check',
+      'Choose a service, tell us the marina and boat length. We will come back the same day.',
+    submitLabel: 'Send',
     whatsappLabel: 'WhatsApp us',
-    checks: [
-      { id: 'vessel', label: 'Vessel check' },
-      { id: 'post-storm', label: 'Post-storm check' },
-      { id: 'winter', label: 'Winter check' },
+    services: [
+      { id: 'boat-check', label: 'Boat check' },
+      { id: 'boat-check-engine', label: 'Boat check + engine run' },
+      { id: 'monthly-care', label: 'Monthly care' },
+      { id: 'full-management', label: 'Full management' },
+      { id: 'valet', label: 'Valet / cleaning' },
+      { id: 'other', label: 'Something else' },
     ],
   },
   collectionUrl: 'https://www.onyxcollection.co',
-  retainers: {
+  pricing: {
     label: 'Pricing',
-    heading: 'Monthly management',
-    subcopy: 'A fixed monthly fee, agreed up front. One contact for everything.',
-    footnote:
-      "Guide prices for UK-based boats. We'll confirm a fixed fee once we've seen the boat and how you use it. Just need a one-off check?",
-    footnoteLink: { text: 'Checks start at £95.', href: '#quick-book' },
-    cta: { text: 'Talk about management', href: '/contact' },
-    tiers: [
+    heading: 'How much help do you want?',
+    subcopy: 'Motorboats and motor yachts on the South Coast and in London.',
+    vat: 'All prices include VAT',
+    arranged: 'Also arranged: valets, lift-outs, antifouling, boat moves',
+    london: 'London: £30 travel per visit',
+    cards: [
       {
-        name: 'Day boats & sports cruisers',
-        size: 'Up to 40ft',
-        price: 'From £350',
-        period: '/month',
-        intro:
-          "We keep your boat ready to use all season, and sort the jobs you don't have time for.",
-        features: [
-          'A visit every month, with photos',
-          'Servicing, antifouling, valeting and winter lay-up booked and managed',
-          'Safety kit checked and kept in date',
-          'We deal with insurers and surveyors',
-          'A condition report every quarter, with what needs doing and what can wait',
+        id: 'boat-check',
+        name: 'Boat check',
+        tagline: 'One visit, when you need it',
+        price: '£95',
+        priceNote: 'up to 40ft · larger boats quoted',
+        includes: [
+          'Keys collected from the marina office',
+          'Lines, fenders and covers',
+          'Interior, bilges and engine bay',
+          'Photos the same day',
         ],
+        addOns: [
+          'Engine run £40 (afloat, with your go-ahead)',
+          'Wash-down, quoted',
+        ],
+        cta: {
+          text: 'Book a check',
+          href: '?service=boat-check#quick-book',
+          variant: 'outline' as const,
+        },
       },
       {
-        name: 'Coastal cruisers',
-        size: '40–65ft',
-        price: 'From £950',
-        period: '/month',
-        intro:
-          'For motor yachts with more systems, more paperwork and more to go wrong.',
-        features: [
-          'Everything in Day boats, plus:',
-          'We manage all technical work and contractors',
-          'MCA coding support',
-          'Berth and marina admin handled',
-          'Crew arranged when you need them',
+        id: 'monthly-care',
+        name: 'Monthly care',
+        tagline: 'Checked, started and cleaned',
+        price: '£195/month',
+        priceNote: 'up to 40ft · larger boats quoted',
+        featured: true,
+        featuredLabel: 'MOST POPULAR',
+        includes: [
+          'The full boat check',
+          'Engines run every visit',
+          'Wash-down every visit',
+          'Photos the same day',
+          'We arrange any work we find',
         ],
-        highlighted: true,
+        cta: {
+          text: 'Start monthly care',
+          href: '?service=monthly-care#quick-book',
+          variant: 'solid' as const,
+        },
       },
       {
-        name: 'Large yachts',
-        size: '65–90ft',
-        price: 'From £2,200',
-        period: '/month',
-        intro:
-          'For bigger yachts with crew, refits and a proper annual budget.',
-        features: [
-          'Everything in Coastal cruisers, plus:',
-          'Crew management',
-          'Refit and yard periods overseen on your behalf',
-          'Annual budget and spend tracking',
-          {
-            prefix: 'Charter set-up through ',
-            linkText: 'Onyx Collection',
-            suffix: ', if you want the boat to earn',
-          },
+        id: 'full-management',
+        name: 'Full management',
+        tagline: 'Step on and go',
+        price: 'On application',
+        priceNote: 'priced around your boat',
+        includes: [
+          'A visit every week',
+          'Engines run, boat kept clean',
+          'Servicing and yard work run for you',
+          'Paperwork and crew handled',
         ],
+        cta: {
+          text: 'Arrange a call',
+          href: '?service=full-management#quick-book',
+          variant: 'outline' as const,
+        },
       },
     ],
   },
-  payg: {
-    heading: 'Pay-as-you-go checks',
-    subcopy: 'From £95. No monthly retainer. We visit, send photos the same day, and tell you what needs doing.',
-    items: [
-      {
-        id: 'vessel',
-        name: 'Vessel check',
-        price: 'From £95',
-        description: 'A visit, photos the same day, and a note of what needs doing.',
-      },
-      {
-        id: 'post-storm',
-        name: 'Post-storm check',
-        price: 'From £95',
-        description: 'After a blow: lines, covers, fenders, and anything obvious.',
-      },
-      {
-        id: 'winter',
-        name: 'Winter check',
-        price: 'From £95',
-        description: 'How she is lying through the winter, with photos to you the same day.',
-      },
-      {
-        id: 'pre-season',
-        name: 'Pre-season check',
-        price: null,
-        description: 'Before you launch. Price on the boat, not a guess.',
-      },
-      {
-        id: 'pre-sale',
-        name: 'Pre-sale check',
-        price: null,
-        description: 'Before you list her. Price on the boat, not a guess.',
-      },
-    ],
-  },
+  offers: [
+    { name: 'Boat check', price: '95' },
+    { name: 'Engine run add-on', price: '40' },
+    { name: 'Monthly care', price: '195', unitText: 'MONTH' },
+  ],
   hero: {
     eyebrow: 'Solent & Sussex',
     headline: "We look after your boat, so it's ready when you are.",
     subcopy:
       "Checks, servicing, yard work and paperwork for day boats to 90ft. We visit, send you photos the same day, and deal with the yards.",
-    primaryCta: { text: 'Book a £95 check', href: '#quick-book' },
-    secondaryCta: { text: 'See management plans', href: '#pricing' },
+    primaryCta: { text: 'Book a £95 check', href: '/?service=boat-check#quick-book' },
+    secondaryCta: { text: 'See prices', href: '#pricing' },
   },
   founder: {
     showFounder: false,
@@ -311,6 +299,7 @@ export function marinaList() {
     ...new Set([
       ...siteConfig.coverage.solent,
       ...siteConfig.coverage.sussex,
+      ...siteConfig.coverage.london,
     ]),
   ];
 }

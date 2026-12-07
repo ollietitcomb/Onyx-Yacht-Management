@@ -20,7 +20,7 @@ const values = [
   {
     icon: Receipt,
     title: 'No surprises',
-    description: 'Clear scope and cost before work starts. Fixed retainers, no hidden fees.',
+    description: 'Clear scope and cost before work starts. No hidden fees.',
   },
   {
     icon: MessageSquare,
