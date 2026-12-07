@@ -160,10 +160,9 @@ export const siteConfig = {
   images: {
     showBands: false,
     hero: {
-      src: '/images/hero-yacht.webp',
-      alt: 'Dark-hulled motor yacht alongside in a marina',
-      objectPosition: '62% 42%',
-      objectPositionMobile: '55% 48%',
+      src: '/images/hero-yacht.jpg',
+      alt: 'Dark-hulled motor yacht alongside at dusk',
+      objectPosition: 'center',
     } satisfies SiteImage,
     founder: {
       src: '/images/founder.jpg',

@@ -22,7 +22,7 @@ export function Hero({
 }: HeroProps) {
   return (
     <section className="relative overflow-hidden">
-      <div className="relative h-[52vw] min-h-[240px] max-h-[380px] md:absolute md:inset-0 md:h-auto md:max-h-none md:min-h-full">
+      <div className="absolute inset-0">
         <Image
           src={backgroundImage}
           alt={siteConfig.images.hero.alt}
@@ -34,18 +34,13 @@ export function Hero({
         />
         <style>{`
           .hero-bg-image {
-            object-position: ${siteConfig.images.hero.objectPositionMobile ?? siteConfig.images.hero.objectPosition ?? 'center'};
-          }
-          @media (min-width: 768px) {
-            .hero-bg-image {
-              object-position: ${siteConfig.images.hero.objectPosition ?? 'center'};
-            }
+            object-position: ${siteConfig.images.hero.objectPosition ?? 'center'};
           }
         `}</style>
-        <div className="absolute inset-0 hidden md:block bg-[linear-gradient(to_right,rgba(0,0,0,0.70)_0%,rgba(0,0,0,0.48)_28%,rgba(0,0,0,0.16)_42%,transparent_50%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.58)_0%,rgba(0,0,0,0.22)_100%)]" />
       </div>
 
-      <div className="relative bg-ink px-4 py-10 md:bg-transparent md:mx-auto md:max-w-7xl md:px-8 md:py-28 lg:py-32">
+      <div className="relative mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-28 lg:py-32">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -58,7 +53,7 @@ export function Hero({
           <h1 className="text-[38px] font-light leading-[1.12] tracking-[-0.02em] text-white md:text-[52px] lg:text-[58px]">
             {headline}
           </h1>
-          <p className="mt-6 max-w-md text-[16px] font-normal leading-relaxed text-white/85 md:text-[17px]">
+          <p className="mt-6 max-w-md text-[16px] font-light leading-relaxed text-white/80 md:text-[17px]">
             {subcopy}
           </p>
           <div className="mt-8 flex flex-col items-stretch gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">

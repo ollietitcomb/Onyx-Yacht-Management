@@ -11,7 +11,7 @@ import { ImageBand } from '@/components/image-band';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { ServiceCard } from '@/components/service-card';
-import { siteConfig, type SiteImage } from '@/content/site-config';
+import { siteConfig } from '@/content/site-config';
 import {
   Wrench,
   FileText,
@@ -35,7 +35,6 @@ const services = [
       'Surveyor and specialist liaison',
     ],
     href: '/services/technical-management',
-    image: images.services.technical,
   },
   {
     icon: FileText,
@@ -48,7 +47,6 @@ const services = [
       'Maintenance documentation & reporting',
     ],
     href: '/services/operational-management',
-    image: images.services.operational,
   },
   {
     icon: Users,
@@ -61,7 +59,6 @@ const services = [
       'Operational support for owner-run vessels',
     ],
     href: '/services/crew-management',
-    image: images.services.crew,
   },
   {
     icon: Sparkles,
@@ -74,7 +71,6 @@ const services = [
       'Local operational support',
     ],
     href: '/services/concierge',
-    image: images.services.logistics,
   },
   {
     icon: Ship,
@@ -87,7 +83,6 @@ const services = [
       'Maintenance and readiness support',
     ],
     href: '/services/charter-management',
-    image: images.services.charter,
   },
   {
     icon: MessageSquare,
@@ -100,15 +95,10 @@ const services = [
       'Ongoing owner guidance without obligation',
     ],
     href: '/contact',
-    image: images.services.advisory,
   },
 ];
 
-const reportShots: SiteImage[] = [
-  images.reports.galley,
-  images.reports.yard,
-  images.reports.covers,
-];
+const reportShot = images.reports.yard;
 
 export default function HomePage() {
   return (
@@ -165,19 +155,17 @@ export default function HomePage() {
               You get the pictures the same day, so you can see what we saw.
             </p>
           </div>
-          <div className="mt-12 grid gap-4 sm:grid-cols-3">
-            {reportShots.map((shot) => (
-              <div key={shot.src} className="relative aspect-[4/3] overflow-hidden bg-fog">
-                <Image
-                  src={shot.src}
-                  alt={shot.alt}
-                  fill
-                  className="object-cover"
-                  style={{ objectPosition: shot.objectPosition ?? 'center' }}
-                  sizes="(min-width: 640px) 33vw, 100vw"
-                />
-              </div>
-            ))}
+          <div className="mx-auto mt-12 max-w-3xl">
+            <div className="relative aspect-[16/10] overflow-hidden bg-fog">
+              <Image
+                src={reportShot.src}
+                alt={reportShot.alt}
+                fill
+                className="object-cover"
+                style={{ objectPosition: reportShot.objectPosition ?? 'center' }}
+                sizes="(min-width: 768px) 768px, 100vw"
+              />
+            </div>
           </div>
         </div>
       </section>
