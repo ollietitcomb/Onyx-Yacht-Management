@@ -12,6 +12,7 @@ export default function HomePage() {
   return (
     <>
       <Hero
+        eyebrow={siteConfig.hero.eyebrow}
         headline={siteConfig.hero.headline}
         subcopy={siteConfig.hero.subcopy}
         primaryCta={siteConfig.hero.primaryCta}

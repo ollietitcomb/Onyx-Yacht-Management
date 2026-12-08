@@ -40,7 +40,7 @@ const values = [
   {
     icon: Anchor,
     title: 'Right-sized service',
-    description: 'No superyacht overheads. Management that fits how you actually use the boat.',
+    description: 'Management that fits how you actually use the boat.',
   },
 ];
 

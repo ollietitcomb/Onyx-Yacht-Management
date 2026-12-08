@@ -279,6 +279,54 @@ export const siteConfig = {
     primaryCta: { text: 'Book a £95 check', href: '#quick-book' },
     secondaryCta: { text: 'See prices', href: '#pricing' },
   },
+  about: {
+    eyebrow: 'About',
+    headline: 'We look after boats people actually use.',
+    subcopy:
+      "Day boats to motor yachts, kept checked, clean and ready while you're busy.",
+    forOwners: {
+      heading: "Who we're for",
+      paragraphs: [
+        "Owners who love their boat but can't be at the marina every week. Weekend boaters, family cruisers and owners who live a few hours away.",
+        'You get one person who knows your boat, regular photos, and someone to deal with the yards and contractors when work\'s needed.',
+      ],
+    },
+    howWeWork: {
+      heading: 'How we work',
+      items: [
+        {
+          title: 'One person, start to finish',
+          line: 'The same person visits, reports and sorts the work.',
+        },
+        {
+          title: 'Photos after every visit',
+          line: 'You see what we saw, the same day.',
+        },
+        {
+          title: 'Your OK first',
+          line: 'We quote it and you approve it before any work starts.',
+        },
+      ],
+    },
+    coverage: {
+      heading: 'Where we work',
+      line: 'Based on the Solent, covering the South Coast and London.',
+      note: "Further afield? We'll travel, quoted per job.",
+    },
+    cta: { text: 'Book a £95 check', href: '/#quick-book' },
+  },
+  servicesPage: {
+    eyebrow: 'Services',
+    headline: 'Full-scope yacht management',
+    subcopy:
+      'We look after the vessel day to day, and find the right people for anything it needs. You deal with one contact: us.',
+  },
+  contactPage: {
+    eyebrow: 'Contact',
+    headline: 'Tell us about your vessel.',
+    subcopy:
+      'Every enquiry answered personally. No accounts, no call centres. One conversation with people who know these waters.',
+  },
   founder: {
     showFounder: false,
     name: 'Ollie Titcomb',
@@ -379,6 +427,23 @@ export const siteConfig = {
         src: '/images/band-pontoon.webp',
         alt: 'Day boat alongside a wooden marina pontoon',
         objectPosition: 'center 45%',
+      },
+    } satisfies Record<string, SiteImage>,
+    pages: {
+      about: {
+        src: '/images/service-crew.webp',
+        alt: 'Motor yacht alongside a marina pontoon',
+        objectPosition: 'center',
+      },
+      services: {
+        src: '/images/service-charter.webp',
+        alt: 'Motor boats on marina berths',
+        objectPosition: 'center 40%',
+      },
+      contact: {
+        src: '/images/service-advisory.webp',
+        alt: 'Motor yacht on her berth between marina pontoons',
+        objectPosition: 'center',
       },
     } satisfies Record<string, SiteImage>,
   },

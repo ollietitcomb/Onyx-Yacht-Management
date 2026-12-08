@@ -1,5 +1,7 @@
 import { Metadata } from 'next';
+import { Hero } from '@/components/hero';
 import { ContactForm } from '@/components/contact-form';
+import { siteConfig } from '@/content/site-config';
 import { Mail, Phone, MapPin, Clock } from 'lucide-react';
 
 export const metadata: Metadata = {
@@ -11,20 +13,14 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="section-padding bg-onyx grain-overlay">
-        <div className="container-custom relative z-10">
-          <div className="max-w-2xl">
-            <h1 className="font-sans text-5xl font-bold text-white sm:text-6xl">
-              Tell us about your vessel.
-            </h1>
-            <p className="mt-6 text-lg text-neutral-200">
-              Every enquiry answered personally. No accounts, no call centres.
-              One conversation with people who know these waters.
-            </p>
-          </div>
-        </div>
-      </section>
+      <Hero
+        eyebrow={siteConfig.contactPage.eyebrow}
+        headline={siteConfig.contactPage.headline}
+        subcopy={siteConfig.contactPage.subcopy}
+        backgroundImage={siteConfig.images.pages.contact.src}
+        imageAlt={siteConfig.images.pages.contact.alt}
+        objectPosition={siteConfig.images.pages.contact.objectPosition}
+      />
 
       {/* Contact Section */}
       <section className="section-padding bg-fog">

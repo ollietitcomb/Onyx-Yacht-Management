@@ -1,7 +1,9 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
+import { Hero } from '@/components/hero';
 import { ServiceCard } from '@/components/service-card';
 import { Button } from '@/components/ui/button';
+import { siteConfig } from '@/content/site-config';
 import {
   Wrench,
   FileText,
@@ -87,20 +89,14 @@ const services = [
 export default function ServicesPage() {
   return (
     <>
-      {/* Hero */}
-      <section className="section-padding bg-onyx grain-overlay">
-        <div className="container-custom relative z-10">
-          <div className="max-w-3xl">
-            <h1 className="font-sans text-5xl font-bold text-white sm:text-6xl">
-              Full-Scope Yacht Management
-            </h1>
-            <p className="mt-6 text-lg text-neutral-200">
-              We look after the vessel day to day, and find the right people for
-              anything it needs. You deal with one contact: us.
-            </p>
-          </div>
-        </div>
-      </section>
+      <Hero
+        eyebrow={siteConfig.servicesPage.eyebrow}
+        headline={siteConfig.servicesPage.headline}
+        subcopy={siteConfig.servicesPage.subcopy}
+        backgroundImage={siteConfig.images.pages.services.src}
+        imageAlt={siteConfig.images.pages.services.alt}
+        objectPosition={siteConfig.images.pages.services.objectPosition}
+      />
 
       {/* Services Grid */}
       <section className="section-padding bg-fog">
