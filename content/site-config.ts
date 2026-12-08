@@ -98,6 +98,8 @@ export const siteConfig = {
     heading: 'How much help do you want?',
     subcopy:
       'Motorboats and motor yachts on the South Coast and in London. All prices include VAT.',
+    sizeLine:
+      'Prices are for boats up to 30ft, like an Axopar 29. Larger boats are quoted.',
     arranged: 'Also arranged: valets, lift-outs, antifouling, boat moves',
     london: 'London: £30 travel per visit',
     cards: [
@@ -106,7 +108,6 @@ export const siteConfig = {
         name: 'Boat check',
         tagline: 'One visit, when you need it',
         price: '£95',
-        priceNote: 'up to 40ft · larger boats quoted',
         includes: [
           'Keys collected from the marina office',
           'Lines, fenders and covers',
@@ -125,7 +126,6 @@ export const siteConfig = {
         name: 'Monthly care',
         tagline: 'Checked, started and cleaned',
         price: 'From £195/month',
-        priceNote: 'up to 40ft · larger boats quoted',
         featured: true,
         featuredLabel: 'MOST POPULAR',
         includes: [
@@ -146,7 +146,6 @@ export const siteConfig = {
         name: 'Full management',
         tagline: 'Step on and go',
         price: 'On application',
-        priceNote: 'priced around your boat',
         includes: [
           'A visit every week',
           'Engines run, boat kept clean',

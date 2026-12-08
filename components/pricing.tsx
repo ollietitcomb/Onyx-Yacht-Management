@@ -18,6 +18,7 @@ export function Pricing() {
             {pricing.heading}
           </h2>
           <p className="mt-3 text-lg font-normal text-[#444]">{pricing.subcopy}</p>
+          <p className="mt-3 text-sm font-normal text-[#444]">{pricing.sizeLine}</p>
         </div>
 
         <div className="card-grid mt-12">
@@ -46,9 +47,6 @@ export function Pricing() {
                   <p className="mt-2 card-body">{card.tagline}</p>
                   <p className="mt-4 font-sans text-4xl font-light tracking-[-0.02em] text-ink">
                     {card.price}
-                  </p>
-                  <p className="mt-1 text-sm font-normal text-[#444]">
-                    {card.priceNote}
                   </p>
                 </CardHeader>
                 <CardContent className="flex flex-1 flex-col">
