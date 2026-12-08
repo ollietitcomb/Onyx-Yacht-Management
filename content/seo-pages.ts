@@ -185,6 +185,15 @@ export const solentPage = {
   cta: { text: 'Book a £95 boat check', href: '/#quick-book' },
 };
 
+export const locationSharedCopy = {
+  visit:
+    'What we check on a visit, and the photos you get afterwards, is on the [boat management in the Solent](/boat-management-solent) page.',
+  contractors:
+    'We find the trades, quote you first and only start with your OK. [How that works](/boat-management-solent).',
+  ready:
+    'Tell us when you are coming and we can have the boat ready. [The detail is here](/boat-management-solent).',
+};
+
 export const locationPages: SeoLocation[] = [
   {
     slug: 'hamble-swanwick',
@@ -204,9 +213,11 @@ export const locationPages: SeoLocation[] = [
     ],
     whatHeading: 'What we do at Hamble & Swanwick',
     whatParagraphs: [
-      'We collect the keys from the marina office, walk the berth, and check lines, fenders and covers. Then the interior, bilges and engine bay. You get photos the same day, so you see the boat as it actually is, not as you last left it.',
-      "If you want engines run, we start them so batteries, cooling and systems don't sit idle between weekends. Salt, bird mess and river grime come off before they sit on the gelcoat. Say if you want the boat ready for a Friday night arrival: covers off, started, usable.",
-      "The Hamble is also where a lot of the work happens. Lift-outs, antifouling, servicing and winterisation are all on the river, so we can coordinate a yard visit around a check rather than as a separate trip from the other side of the county. We find the engineer or the yard, quote you before anything starts, book the slot and check the work. You approve it. Then we deal with it.",
+      locationSharedCopy.visit,
+      "If you want engines run, we start them so batteries, cooling and systems don't sit idle between weekends. Salt, bird mess and river grime come off before they sit on the gelcoat.",
+      locationSharedCopy.ready,
+      'The Hamble is also where a lot of the work happens. Lift-outs, antifouling, servicing and winterisation are all on the river, so we can coordinate a yard visit around a check rather than as a separate trip from the other side of the county.',
+      locationSharedCopy.contractors,
       'A lot of owners on this river use the boat at weekends and leave it midweek. Monthly care fits that: a check, an engine run and a wash-down, with photos so you know it has been done. Full management is weekly visits, plus we handle contractors, yards and getting the boat ready for the season. That is quoted per boat.',
       'You do not need to be there. Most visits start and finish at the marina office. If something is wrong, you hear it from us the same day, with pictures, not a surprise when you next step on board.',
     ],
@@ -248,11 +259,12 @@ export const locationPages: SeoLocation[] = [
     whatHeading: 'What we do in Southampton',
     whatParagraphs: [
       'Southampton is easy to reach and easy to leave sitting. That is the point of a city berth: you are close to the train, the road and the rest of life, and the boat waits. The risk is the waiting. Batteries go flat. Covers lift. Bilges collect water. A visit catches that before it becomes a Monday morning phone call.',
-      'We collect the keys from the marina office, check the interior, bilges and engine bay, walk the lines and fenders, and send you photos the same day. If you want engines run, we start them so the boat is ready when you arrive, not recovering from sitting still. Wash-downs take off salt and city grime before they mark the gelcoat.',
-      'Tell us when you are coming. We can have the boat fuelled, clean and usable before you get there, so Saturday is for going out, not for jobs you thought you had left behind. If you only get down once a month, monthly care is built for that: a check, an engine run and a wash-down, with pictures so you know it happened.',
-      'When something needs an engineer, a valet or a yard, we find the right people, quote you first, and see the job through. Nothing starts without your OK. You deal with one person, not a rota of suppliers.',
-      'We look after motorboats and motor yachts, from day boats up. A one-off boat check is £95 if you want to try us before monthly care. You do not need to be on board for visits.',
-      'Southampton is also a practical place to get work done. If the boat needs a valet, an engine service or a spell ashore, we can arrange it around a check so you are not coordinating three diaries from the office. You see the quote. You say yes. Then we make the calls.',
+      locationSharedCopy.visit,
+      'If you want engines run, we start them so the boat is not recovering from sitting still. Wash-downs take off salt and city grime before they mark the gelcoat.',
+      locationSharedCopy.ready,
+      'If you only get down once a month, monthly care is built for that: a check, an engine run and a wash-down, with pictures so you know it happened.',
+      locationSharedCopy.contractors,
+      'Southampton is also a practical place to get work done. If the boat needs a valet, an engine service or a spell ashore, we can arrange it around a check so you are not coordinating three diaries from the office.',
     ],
     whatPoints: [
       {
@@ -292,10 +304,13 @@ export const locationPages: SeoLocation[] = [
     whatHeading: 'What we do in Lymington',
     whatParagraphs: [
       'Lymington sits at the western end of the Solent. The boat is close to open water and to the Island, which is why people berth here. It is also far enough from the Hamble that a problem left for “next time” can wait a long time if you live elsewhere.',
-      'We visit Lymington as part of looking after boats on the Solent. Keys from the marina office, a walk of the berth, interior, bilges and engine bay, then photos the same day. Engine runs stop batteries and systems sitting idle. A wash-down takes off salt before a week of westerlies bakes it on.',
-      'If you use the boat for Island trips, say when you next want it. We can have it fuelled, covers off and ready, rather than you arriving to a damp cockpit and a flat battery. Monthly care is a check, an engine run and a wash-down. Weekly visits sit under full management, quoted per boat.',
-      'When something needs a contractor — canvas, an engineer, a valet, a yard period — we find them, brief them and quote you before any work starts. You are not chasing trades from a train home.',
-      'A one-off boat check is £95 if you want to see the report before you commit to monthly care. All prices include VAT. You do not need to be there for the visit.',
+      'We visit Lymington as part of looking after boats on the Solent. Engine runs stop batteries and systems sitting idle. A wash-down takes off salt before a week of westerlies bakes it on.',
+      locationSharedCopy.visit,
+      'If you use the boat for Island trips, say when you next want it.',
+      locationSharedCopy.ready,
+      'Monthly care is a check, an engine run and a wash-down. Weekly visits sit under full management, quoted per boat.',
+      locationSharedCopy.contractors,
+      'You are not chasing trades from a train home.',
       'Winter on this stretch of the Solent is when boats sit longest. That is when covers lift, batteries go, and a small leak becomes a damp cabin. A monthly visit through the off-season is cheaper than finding out in April. If you want the boat laid up, we can coordinate the yard work and check it once it is ashore.',
     ],
     whatPoints: [
@@ -336,10 +351,12 @@ export const locationPages: SeoLocation[] = [
     whatHeading: 'What we do in Gosport',
     whatParagraphs: [
       'Gosport is a working harbour town, and boats here sit in a busy stretch of water. Lines and fenders take more wash than they would up a quiet creek. A cover that was tight last month can be lifting. We check the berth as carefully as the engine bay.',
-      'A visit is straightforward. Keys from the marina office, interior, bilges, engine bay, mooring lines and fenders, then photos so you see what we saw. Engine runs keep batteries and systems from sitting still. Wash-downs take off salt before it sits.',
-      'Owners here often live inland or up in London and come down when the diary allows. Monthly care is built for that: a check, an engine run and a wash-down each month. If you want the boat ready for a specific weekend, tell us. We can have it started, washed and usable before you arrive.',
-      'When work is needed we find the engineer, the valet or the yard, quote you, and only start once you have said yes. You get one person from the check through to the job, not a chain of emails.',
-      'We look after motorboats and motor yachts. A one-off boat check is £95. Monthly care starts from £195 a month. Full management with weekly visits is on application. All prices include VAT. If your berth is nearby and not listed, ask. We will quote travel if we need to.',
+      locationSharedCopy.visit,
+      'Engine runs keep batteries and systems from sitting still. Wash-downs take off salt before it sits.',
+      'Owners here often live inland or up in London and come down when the diary allows. Monthly care is built for that: a check, an engine run and a wash-down each month.',
+      locationSharedCopy.ready,
+      locationSharedCopy.contractors,
+      'If your berth is nearby and not listed, ask. We will quote travel if we need to.',
       'Gosport is on our usual east Solent round, so a check here is not a special trip. That matters if you want someone who is already in the area, not driving in from the other side of the county and adding the miles to your bill. If you keep the boat here and use it on the Solent, we can also pick up wash-downs and engine runs after a weekend out, so you are not leaving salt on the hull until next month.',
     ],
     whatPoints: [
@@ -380,10 +397,13 @@ export const locationPages: SeoLocation[] = [
     whatHeading: 'What we do on the Sussex coast',
     whatParagraphs: [
       'Sussex marinas sit on a different stretch of coast from the Hamble, but the problems are the same. A boat left between weekends collects water, salt and bird mess. Batteries go flat. A line chafes. If you live in London, or you only get down in school holidays, that sits unnoticed until you next step on board.',
-      'We collect the keys, check the interior, bilges and engine bay, walk the lines and fenders, and send you photos the same day. Engine runs keep systems from sitting idle. Wash-downs take off Channel salt and harbour grime. If you want the boat ready for a weekend at Brighton or a trip out of Chichester, say when. We will have it fuelled, clean and usable.',
+      locationSharedCopy.visit,
+      'Engine runs keep systems from sitting idle. Wash-downs take off Channel salt and harbour grime.',
+      'If you want the boat ready for a weekend at Brighton or a trip out of Chichester, say when.',
+      locationSharedCopy.ready,
       'Chichester is a short hop from the Solent round. Littlehampton, Shoreham, Brighton Marina, Newhaven and Eastbourne sit along the same coast we already work. You are not paying for someone to discover the marina. We know how the offices work, and we know how to get keys, get on, and get you a report the same day.',
-      'When a boat needs an engineer, a valet, canvas work or a yard period, we find the right people locally, quote you, and only start when you approve it. Full management adds weekly visits and someone to handle that work through the season.',
-      'Boat checks from £95. Monthly care from £195 a month. VAT included. Prices are for boats up to 30ft; larger boats are quoted. Most owners start with a single check. You do not need to be there.',
+      locationSharedCopy.contractors,
+      'Full management adds weekly visits and someone to handle that work through the season.',
     ],
     whatPoints: [
       {

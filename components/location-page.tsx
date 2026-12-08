@@ -5,6 +5,35 @@ import { AreaNavLinks } from '@/components/area-nav-links';
 import { PageCta } from '@/components/page-cta';
 import { PricingSummary } from '@/components/pricing-summary';
 
+function LinkedCopy({ text }: { text: string }) {
+  const nodes: React.ReactNode[] = [];
+  const pattern = /\[([^\]]+)\]\(([^)]+)\)/g;
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = pattern.exec(text))) {
+    if (match.index > lastIndex) {
+      nodes.push(text.slice(lastIndex, match.index));
+    }
+    nodes.push(
+      <Link
+        key={match.index}
+        href={match[2]}
+        className="underline-offset-4 hover:text-ink hover:underline"
+      >
+        {match[1]}
+      </Link>
+    );
+    lastIndex = match.index + match[0].length;
+  }
+
+  if (lastIndex < text.length) {
+    nodes.push(text.slice(lastIndex));
+  }
+
+  return <>{nodes}</>;
+}
+
 export function LocationPage({ location }: { location: SeoLocation }) {
   return (
     <>
@@ -52,7 +81,7 @@ export function LocationPage({ location }: { location: SeoLocation }) {
                 key={paragraph.slice(0, 48)}
                 className="text-[16px] font-normal leading-relaxed text-[#444]"
               >
-                {paragraph}
+                <LinkedCopy text={paragraph} />
               </p>
             ))}
           </div>

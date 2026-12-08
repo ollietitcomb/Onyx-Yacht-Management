@@ -1,4 +1,3 @@
-import { siteConfig } from '@/content/site-config';
 import { solentPage } from '@/content/seo-pages';
 
 export function PricingSummary({
@@ -46,7 +45,7 @@ export function PricingSummary({
         </table>
       </div>
       <p className="mt-4 text-[16px] font-normal leading-relaxed text-[#444]">
-        {note ?? solentPage.pricingNote} {siteConfig.pricing.sizeLine}
+        {note ?? solentPage.pricingNote}
       </p>
     </div>
   );
