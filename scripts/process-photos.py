@@ -10,6 +10,7 @@ Re-run after dropping cleaned files:
 
 from __future__ import annotations
 
+import shutil
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont, ImageOps
@@ -18,6 +19,9 @@ ROOT = Path(__file__).resolve().parents[1]
 RAW = ROOT / "photos-raw"
 CLEANED = RAW / "cleaned"
 OUT = ROOT / "public" / "images"
+PHOTOS_ORIG = (
+    Path.home() / "Pictures" / "Photos Library.photoslibrary" / "originals"
+)
 
 Job = dict
 
@@ -48,10 +52,10 @@ JOBS: list[Job] = [
     {
         "id": 8,
         "source": "2E301FE8-B586-4097-A036-DD15D0D0D76D_1_105_c.jpeg",
-        "output": "service-crew.webp",
-        "max_width": 1200,
-        "crop": (0.20, 0.22, 1.0, 0.56),
-        "alt": "Motor yacht alongside a marina pontoon, ready to go",
+        "output": "page-about.jpg",
+        "max_width": 2400,
+        "crop": (0.18, 0.22, 1.00, 0.56),
+        "alt": "Motor yacht alongside a marina pontoon",
     },
     {
         "id": 35,
@@ -64,17 +68,17 @@ JOBS: list[Job] = [
     {
         "id": 57,
         "source": "FC70D834-CDFE-487F-9400-FF78002D5131.jpeg",
-        "output": "service-charter.webp",
-        "max_width": 1200,
-        "crop": (0.02, 0.34, 0.58, 0.70),
-        "alt": "Motor yacht on a marina berth, ready between trips",
+        "output": "page-services.jpg",
+        "max_width": 2400,
+        "crop": (0.00, 0.38, 0.58, 0.62),
+        "alt": "Motor boats on marina berths",
     },
     {
         "id": 25,
-        "source": "86354A56-5EF3-479E-90A2-E52B518A16F0_1_105_c.jpeg",
-        "output": "service-advisory.webp",
-        "max_width": 1200,
-        "crop": (0.42, 0.22, 1.0, 0.78),
+        "source": "89BC1C47-9AEB-4862-998E-3D987578D05E_1_105_c.jpeg",
+        "output": "page-contact.jpg",
+        "max_width": 2400,
+        "crop": (0.44, 0.36, 1.00, 0.58),
         "alt": "Motor yacht on her berth between marina pontoons",
     },
     {
@@ -121,7 +125,7 @@ JOBS: list[Job] = [
         "source": "IMG_3137.JPG",
         "output": "report-berth.webp",
         "max_width": 1200,
-        "crop": (0.42, 0.00, 0.96, 0.46),
+        "crop": (0.36, 0.16, 0.98, 0.64),
         "alt": "Cockpit and berth photographed during a visit",
     },
     {
@@ -161,7 +165,7 @@ JOBS: list[Job] = [
         "source": "IMG_0155.JPG",
         "output": "look-after-yard.webp",
         "max_width": 1200,
-        "crop": (0.00, 0.50, 1.00, 0.90),
+        "crop": (0.00, 0.02, 1.00, 0.44),
         "alt": "Motor boat in a travel hoist during yard work",
     },
     {
@@ -198,16 +202,46 @@ def find_original(filename: str) -> Path:
     raise FileNotFoundError(filename)
 
 
-def load_source(filename: str) -> tuple[Image.Image, Path, bool]:
+def photos_uuid(filename: str) -> str | None:
+    stem = filename.split("_", 1)[0]
+    stem = Path(stem).stem
+    if len(stem) >= 36:
+        return stem[:36]
+    return None
+
+
+def find_photos_original(filename: str) -> Path | None:
+    uuid = photos_uuid(filename)
+    if not uuid or not PHOTOS_ORIG.exists():
+        return None
+    folders = [PHOTOS_ORIG / uuid[0].upper(), PHOTOS_ORIG / uuid[0]]
+    for folder in folders:
+        if not folder.exists():
+            continue
+        for ext in (".jpeg", ".jpg", ".JPG", ".JPEG"):
+            path = folder / f"{uuid}{ext}"
+            if path.exists() and path.stat().st_size > 500_000:
+                return path
+    return None
+
+
+def load_source(filename: str) -> tuple[Image.Image, Path, str]:
     cleaned = CLEANED / filename
     if cleaned.exists():
         path = cleaned
-        from_cleaned = True
+        status = "cleaned"
     else:
-        path = find_original(filename)
-        from_cleaned = False
+        photos_orig = find_photos_original(filename)
+        if photos_orig is not None:
+            CLEANED.mkdir(parents=True, exist_ok=True)
+            shutil.copy2(photos_orig, cleaned)
+            path = cleaned
+            status = "photos-original"
+        else:
+            path = find_original(filename)
+            status = "original"
     image = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
-    return image, path, from_cleaned
+    return image, path, status
 
 
 def resize_max_width(image: Image.Image, max_width: int) -> Image.Image:
@@ -223,7 +257,7 @@ def write_image(image: Image.Image, dest: Path) -> None:
     clean = Image.new("RGB", image.size)
     clean.paste(image)
     if dest.suffix.lower() in {'.jpg', '.jpeg'}:
-        clean.save(dest, "JPEG", quality=85, optimize=True)
+        clean.save(dest, "JPEG", quality=88, optimize=True, subsampling=0)
     else:
         clean.save(dest, "WEBP", quality=82, method=6)
 
@@ -247,8 +281,7 @@ def write_founder_placeholder() -> None:
 
 
 def process(job: Job) -> str:
-    image, path, from_cleaned = load_source(job["source"])
-    status = "cleaned" if from_cleaned else "original"
+    image, path, status = load_source(job["source"])
 
     if job.get("crop"):
         image = image.crop(frac_box(image.size, job["crop"]))
@@ -288,6 +321,9 @@ def main() -> None:
         OUT / "look-after-valet.jpg",
         OUT / "look-after-yard.jpg",
         OUT / "look-after-moves.jpg",
+        OUT / "service-crew.webp",
+        OUT / "service-charter.webp",
+        OUT / "service-advisory.webp",
     ]
     for path in stale:
         if path.exists():

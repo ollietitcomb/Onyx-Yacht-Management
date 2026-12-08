@@ -380,7 +380,7 @@ export const siteConfig = {
         objectPosition: 'center 45%',
       },
       crew: {
-        src: '/images/service-crew.webp',
+        src: '/images/page-about.jpg',
         alt: 'Motor yacht alongside a marina pontoon, ready to go',
         objectPosition: 'center',
       },
@@ -390,14 +390,14 @@ export const siteConfig = {
         objectPosition: 'center 38%',
       },
       charter: {
-        src: '/images/service-charter.webp',
+        src: '/images/page-services.jpg',
         alt: 'Motor yacht on a marina berth, ready between trips',
         objectPosition: 'center',
       },
       advisory: {
-        src: '/images/service-advisory.webp',
+        src: '/images/page-contact.jpg',
         alt: 'Motor yacht on her berth between marina pontoons',
-        objectPosition: 'center 40%',
+        objectPosition: 'center',
       },
     } satisfies Record<string, SiteImage>,
     reports: {
@@ -431,17 +431,17 @@ export const siteConfig = {
     } satisfies Record<string, SiteImage>,
     pages: {
       about: {
-        src: '/images/service-crew.webp',
+        src: '/images/page-about.jpg',
         alt: 'Motor yacht alongside a marina pontoon',
         objectPosition: 'center',
       },
       services: {
-        src: '/images/service-charter.webp',
+        src: '/images/page-services.jpg',
         alt: 'Motor boats on marina berths',
-        objectPosition: 'center 40%',
+        objectPosition: 'center',
       },
       contact: {
-        src: '/images/service-advisory.webp',
+        src: '/images/page-contact.jpg',
         alt: 'Motor yacht on her berth between marina pontoons',
         objectPosition: 'center',
       },
