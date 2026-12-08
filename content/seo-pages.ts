@@ -22,7 +22,7 @@ export const areaNav = [
   { href: '/areas/hamble-swanwick', label: 'Hamble & Swanwick' },
   { href: '/areas/southampton', label: 'Southampton' },
   { href: '/areas/lymington', label: 'Lymington' },
-  { href: '/areas/gosport-portsmouth', label: 'Gosport' },
+  { href: '/areas/gosport', label: 'Gosport' },
   { href: '/areas/sussex', label: 'Sussex' },
 ] as const;
 
@@ -31,7 +31,7 @@ export const marinaAreaHrefs: Record<string, string> = {
   Hamble: '/areas/hamble-swanwick',
   'Port Hamble': '/areas/hamble-swanwick',
   Mercury: '/areas/hamble-swanwick',
-  Gosport: '/areas/gosport-portsmouth',
+  Gosport: '/areas/gosport',
   Lymington: '/areas/lymington',
   Southampton: '/areas/southampton',
   'Brighton Marina': '/areas/sussex',
@@ -122,7 +122,7 @@ export const solentPage = {
     {
       title: 'Gosport',
       line: 'Gosport and the east Solent',
-      href: '/areas/gosport-portsmouth',
+      href: '/areas/gosport',
       linkLabel: 'Gosport boat management',
     },
     {
@@ -318,7 +318,7 @@ export const locationPages: SeoLocation[] = [
     ],
   },
   {
-    slug: 'gosport-portsmouth',
+    slug: 'gosport',
     place: 'Gosport',
     navLabel: 'Gosport',
     title: 'Boat Management Gosport | Onyx Yacht Management',

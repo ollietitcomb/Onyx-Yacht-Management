@@ -2,6 +2,15 @@ const { withContentlayer } = require('next-contentlayer');
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    return [
+      {
+        source: '/areas/gosport-portsmouth',
+        destination: '/areas/gosport',
+        statusCode: 301,
+      },
+    ];
+  },
   images: {
     unoptimized: true,
     formats: ['image/avif', 'image/webp'],
