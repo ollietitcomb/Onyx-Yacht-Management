@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Logo } from '@/components/logo';
 import { siteConfig } from '@/content/site-config';
+import { areaNav } from '@/content/seo-pages';
 
 const footerLinks = {
   services: [
@@ -8,6 +9,10 @@ const footerLinks = {
     { name: 'Operational Management', href: '/services/operational-management' },
     { name: 'Crew Management', href: '/services/crew-management' },
     { name: 'Concierge', href: '/services/concierge' },
+  ],
+  areas: [
+    { name: 'All areas', href: '/areas' },
+    ...areaNav.map((link) => ({ name: link.label, href: link.href })),
   ],
   company: [
     { name: 'About', href: '/about' },
@@ -28,8 +33,8 @@ export function Footer() {
   return (
     <footer className="border-t-[0.5px] border-neutral-200 bg-[#f7f7f5]">
       <div className="mx-auto max-w-7xl px-4 py-12 md:px-8 md:py-16">
-        <div className="grid grid-cols-2 gap-10 md:grid-cols-4">
-          <div className="col-span-2 md:col-span-1">
+        <div className="grid grid-cols-2 gap-10 lg:grid-cols-5">
+          <div className="col-span-2 lg:col-span-1">
             <Logo />
             <p className="mt-4 max-w-xs text-[14px] font-light leading-relaxed text-slate">
               Yacht management for UK coastal owners. One contact. No surprises.
@@ -57,6 +62,24 @@ export function Footer() {
             <ul className="mt-4 space-y-3">
               {footerLinks.services.map((link) => (
                 <li key={link.name}>
+                  <Link
+                    href={link.href}
+                    className="text-[13px] font-light text-slate transition-colors hover:text-ink"
+                  >
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
+            <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-neutral-400">
+              Areas
+            </p>
+            <ul className="mt-4 space-y-3">
+              {footerLinks.areas.map((link) => (
+                <li key={link.href}>
                   <Link
                     href={link.href}
                     className="text-[13px] font-light text-slate transition-colors hover:text-ink"

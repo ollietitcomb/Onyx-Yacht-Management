@@ -8,6 +8,7 @@ import { siteConfig } from '@/content/site-config';
 interface HeroProps {
   eyebrow?: string;
   headline: string;
+  supportLine?: string;
   subcopy: string;
   primaryCta?: { text: string; href: string };
   secondaryCta?: { text: string; href: string };
@@ -19,6 +20,7 @@ interface HeroProps {
 export function Hero({
   eyebrow = siteConfig.hero.eyebrow,
   headline,
+  supportLine,
   subcopy,
   primaryCta,
   secondaryCta,
@@ -59,6 +61,11 @@ export function Hero({
           <h1 className="text-[38px] font-light leading-[1.12] tracking-[-0.02em] text-white md:text-[52px] lg:text-[58px]">
             {headline}
           </h1>
+          {supportLine ? (
+            <p className="mt-4 max-w-lg text-[17px] font-light leading-relaxed text-white md:text-[19px]">
+              {supportLine}
+            </p>
+          ) : null}
           <p className="mt-6 max-w-md text-[16px] font-light leading-relaxed text-white/80 md:text-[17px]">
             {subcopy}
           </p>

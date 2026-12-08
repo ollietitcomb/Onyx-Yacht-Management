@@ -20,11 +20,11 @@ export type TestimonialItem = {
 
 export const siteConfig = {
   name: 'Onyx Yacht Management',
-  title: 'Onyx Yacht Management | Yacht management, made personal',
+  title: 'Boat & Yacht Management in the Solent | Onyx Yacht Management',
   description:
-    'Boat checks from £95 and monthly care from £195, VAT included. Motorboats and motor yachts on the South Coast and in London.',
+    'Boat management across the Solent and South Coast. Boat checks from £95, monthly care from £195, VAT included. Hamble, Swanwick, Southampton, Lymington.',
   ogDescription:
-    'Boat checks from £95. Monthly care from £195. Motorboats and motor yachts on the South Coast and in London.',
+    'Boat management across the Solent and South Coast. Boat checks from £95, monthly care from £195, VAT included. Hamble, Swanwick, Southampton, Lymington.',
   themeColor: '#111111',
   backgroundColor: '#ffffff',
   // true = 1px #e5e5e5 card outline; false = borderless columns
@@ -270,10 +270,16 @@ export const siteConfig = {
   areas: {
     label: 'Coverage',
     heading: 'Areas we cover',
+    intro:
+      "We're based on the Solent and look after motorboats and motor yachts at marinas from Lymington to the Hamble, Southampton and Gosport, and along the Sussex coast. Further afield? We'll quote travel per job.",
+    solentHref: '/boat-management-solent',
+    solentLinkLabel: 'Boat management in the Solent',
   },
   hero: {
     eyebrow: 'South Coast & London',
     headline: 'We look after your boat.',
+    supportLine:
+      'Boat and yacht management across the Solent and South Coast, from the Hamble to Brighton.',
     subcopy:
       "Checked, started and cleaned while you're away. Photos the same day.",
     primaryCta: { text: 'Book a £95 check', href: '#quick-book' },

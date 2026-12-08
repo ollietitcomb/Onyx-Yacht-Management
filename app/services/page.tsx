@@ -4,6 +4,7 @@ import { Hero } from '@/components/hero';
 import { ServiceCard } from '@/components/service-card';
 import { Button } from '@/components/ui/button';
 import { siteConfig } from '@/content/site-config';
+import { areaNav } from '@/content/seo-pages';
 import {
   Wrench,
   FileText,
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
   title: 'Services',
   description:
     'Technical, operational, crew and logistics support for UK coastal vessels. One contact. No surprises.',
+  alternates: { canonical: '/services' },
 };
 
 const services = [
@@ -109,8 +111,46 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* CTA */}
       <section className="section-padding bg-white">
+        <div className="container-custom max-w-3xl">
+          <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-neutral-400">
+            Areas
+          </p>
+          <h2 className="mt-3 font-sans text-[28px] font-light tracking-[-0.02em] text-ink sm:text-[32px]">
+            Boat management in the Solent
+          </h2>
+          <p className="mt-4 text-[16px] font-normal leading-relaxed text-[#444]">
+            We look after motorboats and motor yachts across the Solent and
+            South Coast. Start with a £95 check, or read about the marinas we
+            cover.
+          </p>
+          <ul className="mt-6 space-y-2">
+            <li>
+              <Link
+                href="/boat-management-solent"
+                className="text-[16px] font-normal text-[#444] underline-offset-4 hover:text-ink hover:underline"
+              >
+                Boat management in the Solent
+              </Link>
+            </li>
+            {areaNav
+              .filter((link) => link.href !== '/boat-management-solent')
+              .map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="text-[16px] font-normal text-[#444] underline-offset-4 hover:text-ink hover:underline"
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+          </ul>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="section-padding bg-fog">
         <div className="container-custom text-center">
           <h2 className="font-sans text-4xl font-bold text-ink">
             Not sure what you need?

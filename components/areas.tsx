@@ -1,7 +1,9 @@
+import Link from 'next/link';
 import { siteConfig } from '@/content/site-config';
+import { marinaAreaHrefs } from '@/content/seo-pages';
 
 export function Areas() {
-  const { areas, coverage, travelLine } = siteConfig;
+  const { areas, coverage } = siteConfig;
   const columns = [
     {
       title: 'South Coast',
@@ -23,6 +25,9 @@ export function Areas() {
           <h2 className="mt-3 font-sans text-[38px] font-light tracking-[-0.02em] text-ink sm:text-5xl">
             {areas.heading}
           </h2>
+          <p className="mx-auto mt-4 max-w-3xl text-[16px] font-normal leading-relaxed text-[#444]">
+            {areas.intro}
+          </p>
         </div>
         <div className="mx-auto mt-12 grid max-w-3xl grid-cols-1 gap-10 sm:grid-cols-2 sm:gap-16">
           {columns.map((column) => (
@@ -31,20 +36,37 @@ export function Areas() {
                 {column.title}
               </p>
               <ul className="mt-4 space-y-2">
-                {column.places.map((place) => (
-                  <li
-                    key={place}
-                    className="text-[16px] font-normal leading-relaxed text-[#444]"
-                  >
-                    {place}
-                  </li>
-                ))}
+                {column.places.map((place) => {
+                  const href = marinaAreaHrefs[place];
+                  return (
+                    <li
+                      key={place}
+                      className="text-[16px] font-normal leading-relaxed text-[#444]"
+                    >
+                      {href ? (
+                        <Link
+                          href={href}
+                          className="underline-offset-4 hover:text-ink hover:underline"
+                        >
+                          {place}
+                        </Link>
+                      ) : (
+                        place
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}
         </div>
-        <p className="mx-auto mt-10 max-w-3xl text-[16px] font-normal leading-relaxed text-[#444]">
-          {travelLine}
+        <p className="mx-auto mt-10 max-w-3xl text-center text-[16px] font-normal leading-relaxed text-[#444]">
+          <Link
+            href={areas.solentHref}
+            className="underline-offset-4 hover:text-ink hover:underline"
+          >
+            {areas.solentLinkLabel}
+          </Link>
         </p>
       </div>
     </section>

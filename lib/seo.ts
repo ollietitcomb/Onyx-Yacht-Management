@@ -1,7 +1,8 @@
 import { Metadata } from 'next';
 import { siteConfig } from '@/content/site-config';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://onyxyachtmanagement.com';
+export const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://onyxyachtmanagement.com';
 
 export const defaultMetadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -23,8 +24,6 @@ export const defaultMetadata: Metadata = {
     locale: 'en_GB',
     url: siteUrl,
     siteName: siteConfig.name,
-    title: siteConfig.title,
-    description: siteConfig.ogDescription,
     images: [
       {
         url: '/og-image.png',
@@ -36,8 +35,6 @@ export const defaultMetadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: siteConfig.title,
-    description: siteConfig.ogDescription,
     images: ['/og-image.png'],
   },
   robots: {
@@ -64,37 +61,107 @@ export const noIndexRobots: Metadata['robots'] = {
   },
 };
 
+export function absoluteUrl(path = '/') {
+  if (!path || path === '/') {
+    return siteUrl;
+  }
+  return `${siteUrl}${path.startsWith('/') ? path : `/${path}`}`;
+}
+
+export function pageMetadata({
+  title,
+  description,
+  path,
+  absolute = true,
+}: {
+  title: string;
+  description: string;
+  path: string;
+  absolute?: boolean;
+}): Metadata {
+  return {
+    title: absolute ? { absolute: title } : title,
+    description,
+    alternates: { canonical: path },
+    openGraph: {
+      title,
+      description,
+      url: path,
+    },
+    twitter: {
+      title,
+      description,
+    },
+  };
+}
+
+function offerJsonLd(offer: (typeof siteConfig.offers)[number]) {
+  return {
+    '@type': 'Offer' as const,
+    name: offer.name,
+    price: offer.price,
+    priceCurrency: 'GBP',
+    ...('unitText' in offer && offer.unitText
+      ? {
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: offer.price,
+            priceCurrency: 'GBP',
+            unitText: offer.unitText,
+          },
+        }
+      : {}),
+  };
+}
+
 export function generateJsonLd() {
   return {
     '@context': 'https://schema.org',
-    '@type': 'LocalBusiness',
+    '@type': 'ProfessionalService',
     name: siteConfig.name,
     url: siteUrl,
-    logo: `${siteUrl}/logo.svg`,
-    description: siteConfig.description,
-    areaServed: ['South Coast', 'London', 'United Kingdom'],
-    telephone: '+44-7950-228858',
-    makesOffer: siteConfig.offers.map((offer) => ({
-      '@type': 'Offer',
-      name: offer.name,
-      price: offer.price,
-      priceCurrency: 'GBP',
-      ...('unitText' in offer && offer.unitText
-        ? {
-            priceSpecification: {
-              '@type': 'UnitPriceSpecification',
-              price: offer.price,
-              priceCurrency: 'GBP',
-              unitText: offer.unitText,
-            },
-          }
-        : {}),
-    })),
-    sameAs: [
-      // Add social media URLs when available
-      // 'https://www.linkedin.com/company/onyx-yacht-management',
-      // 'https://www.instagram.com/onyxyachtmanagement',
+    telephone: siteConfig.contact.phoneTel,
+    email: siteConfig.contact.email,
+    description:
+      'Boat and yacht management for motorboats and motor yachts across the Solent, South Coast and London.',
+    priceRange: '££',
+    parentOrganization: {
+      '@type': 'Organization',
+      name: 'Onyx Formula Ltd',
+    },
+    areaServed: [
+      { '@type': 'Place', name: 'The Solent' },
+      { '@type': 'Place', name: 'River Hamble' },
+      { '@type': 'City', name: 'Southampton' },
+      { '@type': 'City', name: 'Lymington' },
+      { '@type': 'City', name: 'Gosport' },
+      { '@type': 'City', name: 'Chichester' },
+      { '@type': 'City', name: 'Brighton' },
+      { '@type': 'City', name: 'Shoreham-by-Sea' },
+      { '@type': 'City', name: 'Eastbourne' },
+      { '@type': 'City', name: 'London' },
     ],
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'Boat management services',
+      itemListElement: siteConfig.offers.map(offerJsonLd),
+    },
+    makesOffer: siteConfig.offers.map(offerJsonLd),
+  };
+}
+
+export function generateFaqJsonLd(faqs: { question: string; answer: string }[]) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: {
+        '@type': 'Answer',
+        text: faq.answer,
+      },
+    })),
   };
 }
 
