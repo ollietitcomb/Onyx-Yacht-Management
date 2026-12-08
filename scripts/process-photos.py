@@ -117,60 +117,60 @@ JOBS: list[Job] = [
         "alt": "Outboard and pontoon at a South Coast marina",
     },
     {
-        "id": 42,
-        "source": "B98A8E5F-76C7-4E7F-A691-5C19B8C09D5B_1_105_c.jpeg",
-        "output": "report-clip.jpg",
+        "id": "report-3137",
+        "source": "IMG_3137.JPG",
+        "output": "report-berth.webp",
         "max_width": 1200,
-        "crop": (0.28, 0.22, 0.88, 0.58),
-        "alt": "Cover clip photographed on a vessel check",
+        "crop": (0.42, 0.00, 0.96, 0.46),
+        "alt": "Cockpit and berth photographed during a visit",
     },
     {
-        "id": 48,
-        "source": "D544EE92-341C-4C41-B657-A7C092171EF1_1_105_c.jpeg",
-        "output": "report-helm.jpg",
+        "id": "report-3138",
+        "source": "IMG_3138.JPG",
+        "output": "report-engine.webp",
         "max_width": 1200,
-        "crop": (0.0, 0.22, 1.0, 0.56),
-        "alt": "View forward from the helm during a visit",
+        "crop": (0.32, 0.26, 1.00, 0.74),
+        "alt": "Outboard photographed during a visit",
     },
     {
-        "id": 45,
-        "source": "C9783D0C-FDF7-4C64-A4E0-86331C7B113E_1_105_c.jpeg",
-        "output": "report-berth.jpg",
+        "id": "report-3143",
+        "source": "IMG_3143.JPG",
+        "output": "report-helm.webp",
         "max_width": 1200,
-        "crop": (0.0, 0.22, 1.0, 0.70),
-        "alt": "Bow, lines and fenders photographed on a visit",
+        "crop": (0.00, 0.14, 0.68, 0.82),
+        "alt": "Helm screens on and keys in the cup during a visit",
     },
     {
-        "id": 11,
-        "source": "4EE5E335-E242-43CA-B16B-77ED29843D43_1_105_c.jpeg",
-        "output": "look-after-checks.jpg",
+        "id": "look-3797",
+        "source": "IMG_3797.JPG",
+        "output": "look-after-checks.webp",
         "max_width": 1200,
-        "crop": (0.02, 0.14, 0.95, 0.50),
-        "alt": "Outboard photographed during a boat check",
+        "crop": (0.00, 0.28, 1.00, 0.72),
+        "alt": "Twin outboards photographed during an engine run",
     },
     {
-        "id": 58,
-        "source": "FE6BF301-E710-45C4-B0EE-A596890F1047_4_5005_c.jpeg",
-        "output": "look-after-valet.jpg",
+        "id": "look-2426",
+        "source": "IMG_2426.JPG",
+        "output": "look-after-valet.webp",
         "max_width": 1200,
-        "crop": (0.0, 0.22, 1.0, 0.70),
-        "alt": "Wash-down kit on the pontoon",
+        "crop": (0.00, 0.34, 1.00, 0.78),
+        "alt": "Hull in soap, with wash and bucket on the pontoon",
     },
     {
-        "id": 18,
-        "source": "6424481C-1357-4A7A-AE27-1DD2C1B390D8_1_105_c.jpeg",
-        "output": "look-after-yard.jpg",
+        "id": "look-0155",
+        "source": "IMG_0155.JPG",
+        "output": "look-after-yard.webp",
         "max_width": 1200,
-        "crop": (0.40, 0.46, 1.0, 0.86),
-        "alt": "Motor yachts on the hard during yard work",
+        "crop": (0.00, 0.50, 1.00, 0.90),
+        "alt": "Motor boat in a travel hoist during yard work",
     },
     {
-        "id": 6,
-        "source": "233BFF35-C707-40E6-8A76-CE4EE52F05F8_1_105_c.jpeg",
-        "output": "look-after-moves.jpg",
+        "id": "look-9715",
+        "source": "IMG_9715_still.jpg",
+        "output": "look-after-moves.webp",
         "max_width": 1200,
-        "crop": (0.0, 0.28, 1.0, 0.75),
-        "alt": "Motor boat alongside, ready to move",
+        "crop": (0.00, 0.12, 1.00, 0.58),
+        "alt": "At the helm on passage, looking out to sea",
     },
 ]
 
@@ -186,14 +186,28 @@ def frac_box(size: tuple[int, int], box: tuple[float, float, float, float]) -> t
     )
 
 
+def find_original(filename: str) -> Path:
+    candidates = [
+        RAW / filename,
+        RAW / "Photo report" / filename,
+        RAW / "What we look after" / filename,
+    ]
+    for path in candidates:
+        if path.exists():
+            return path
+    raise FileNotFoundError(filename)
+
+
 def load_source(filename: str) -> tuple[Image.Image, Path, bool]:
     cleaned = CLEANED / filename
-    original = RAW / filename
-    path = cleaned if cleaned.exists() else original
-    if not path.exists():
-        raise FileNotFoundError(path)
+    if cleaned.exists():
+        path = cleaned
+        from_cleaned = True
+    else:
+        path = find_original(filename)
+        from_cleaned = False
     image = ImageOps.exif_transpose(Image.open(path)).convert("RGB")
-    return image, path, cleaned.exists()
+    return image, path, from_cleaned
 
 
 def resize_max_width(image: Image.Image, max_width: int) -> Image.Image:
@@ -211,7 +225,7 @@ def write_image(image: Image.Image, dest: Path) -> None:
     if dest.suffix.lower() in {'.jpg', '.jpeg'}:
         clean.save(dest, "JPEG", quality=85, optimize=True)
     else:
-        clean.save(dest, "WEBP", quality=82, method=6, exact=True)
+        clean.save(dest, "WEBP", quality=82, method=6)
 
 
 def write_founder_placeholder() -> None:
@@ -266,13 +280,14 @@ def main() -> None:
     stale = [
         OUT / "report-electrics.webp",
         OUT / "report-sample.webp",
+        OUT / "report-clip.jpg",
         OUT / "report-clip.webp",
-        OUT / "report-helm.webp",
-        OUT / "report-berth.webp",
-        OUT / "look-after-checks.webp",
-        OUT / "look-after-valet.webp",
-        OUT / "look-after-yard.webp",
-        OUT / "look-after-moves.webp",
+        OUT / "report-helm.jpg",
+        OUT / "report-berth.jpg",
+        OUT / "look-after-checks.jpg",
+        OUT / "look-after-valet.jpg",
+        OUT / "look-after-yard.jpg",
+        OUT / "look-after-moves.jpg",
     ]
     for path in stale:
         if path.exists():

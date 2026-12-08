@@ -176,18 +176,18 @@ export const siteConfig = {
     heading: 'What you get after every visit',
     photos: [
       {
-        src: '/images/report-clip.jpg',
-        alt: 'Cover clip photographed on a vessel check',
+        src: '/images/report-berth.webp',
+        alt: 'Cockpit and berth photographed during a visit',
         objectPosition: 'center',
       },
       {
-        src: '/images/report-helm.jpg',
-        alt: 'View forward from the helm during a visit',
+        src: '/images/report-engine.webp',
+        alt: 'Outboard photographed during a visit',
         objectPosition: 'center',
       },
       {
-        src: '/images/report-berth.jpg',
-        alt: 'Bow, lines and fenders photographed on a visit',
+        src: '/images/report-helm.webp',
+        alt: 'Helm screens on and keys in the cup during a visit',
         objectPosition: 'center',
       },
     ] satisfies SiteImage[],
@@ -201,8 +201,8 @@ export const siteConfig = {
         line: 'Keys collected, boat checked, engines started.',
         href: '/services/technical-management',
         image: {
-          src: '/images/look-after-checks.jpg',
-          alt: 'Outboard photographed during a boat check',
+          src: '/images/look-after-checks.webp',
+          alt: 'Twin outboards photographed during an engine run',
           objectPosition: 'center',
         } satisfies SiteImage,
       },
@@ -211,8 +211,8 @@ export const siteConfig = {
         line: 'Wash-downs, interior cleans and full valets.',
         href: '/services/concierge',
         image: {
-          src: '/images/look-after-valet.jpg',
-          alt: 'Wash-down kit on the pontoon',
+          src: '/images/look-after-valet.webp',
+          alt: 'Hull in soap, with wash and bucket on the pontoon',
           objectPosition: 'center',
         } satisfies SiteImage,
       },
@@ -221,9 +221,9 @@ export const siteConfig = {
         line: 'Lift-outs, antifouling and servicing, booked and overseen.',
         href: '/services/technical-management',
         image: {
-          src: '/images/look-after-yard.jpg',
-          alt: 'Motor yachts on the hard during yard work',
-          objectPosition: 'center 40%',
+          src: '/images/look-after-yard.webp',
+          alt: 'Motor boat in a travel hoist during yard work',
+          objectPosition: 'center',
         } satisfies SiteImage,
       },
       {
@@ -231,8 +231,8 @@ export const siteConfig = {
         line: 'Boat moves, deliveries, and help buying or selling.',
         href: '/services/operational-management',
         image: {
-          src: '/images/look-after-moves.jpg',
-          alt: 'Motor boat alongside, ready to move',
+          src: '/images/look-after-moves.webp',
+          alt: 'At the helm on passage, looking out to sea',
           objectPosition: 'center',
         } satisfies SiteImage,
       },
